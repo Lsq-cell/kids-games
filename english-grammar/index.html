@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f7ff">
+<title>英语小达人：be 动词和动词</title>
+<style>
+:root{
+  --bg:#f4f7ff; --ink:#2f3354; --muted:#868ba8; --line:#e1e7f5;
+  --pink:#ff6f9c; --orange:#ff9f2e; --green:#2fb37a; --blue:#4a8dff; --purple:#8d6bff; --yellow:#ffcf3f; --red:#ff5a5f; --teal:#14b8a6;
+  --shadow:0 5px 0 rgba(47,51,84,.10),0 10px 22px rgba(47,51,84,.07);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:20px;line-height:1.5;-webkit-user-select:none;user-select:none;touch-action:manipulation;min-height:100vh;
+  background-image:radial-gradient(circle at 92% 8%,#e3ecff 0 150px,transparent 151px),radial-gradient(circle at 4% 46%,#fff0d9 0 160px,transparent 161px),radial-gradient(circle at 88% 92%,#e2f8f3 0 160px,transparent 161px);background-attachment:fixed}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+b{font-weight:900}
+small{font-size:.8em;color:var(--muted)}
+.en{font-family:"Avenir Next","Trebuchet MS","Segoe UI",-apple-system,sans-serif;letter-spacing:.2px}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 14px;background:rgba(244,247,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.topbar .title{flex:1;font-weight:900;font-size:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:#fff;border-radius:14px;width:46px;height:46px;box-shadow:var(--shadow);font-size:22px;flex:none}
+.pill{background:#fff;border-radius:999px;padding:6px 14px;box-shadow:var(--shadow);font-weight:900;display:inline-flex;align-items:center;gap:6px;flex:none}
+.iconbtn:active,.btn:active,.opt:active,.tile:active,.mode:active,.dbtn:active,.chip:active,.lesson:active{transform:translateY(3px)}
+main{max-width:900px;margin:0 auto;padding:18px 16px 90px}
+.screen{display:none}
+.screen.on{display:block;animation:fadeUp .25s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:900;border-radius:18px;padding:12px 22px;box-shadow:0 5px 0 #d97f1a;font-size:20px;text-decoration:none}
+.btn.green{background:var(--green);box-shadow:0 5px 0 #218a5c}
+.btn.blue{background:var(--blue);box-shadow:0 5px 0 #2a6ad4}
+.btn.purple{background:var(--purple);box-shadow:0 5px 0 #6549d1}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+.btn.big{font-size:24px;padding:14px 30px}
+.linkbtn{color:var(--muted);text-decoration:underline;font-size:15px}
+
+/* 首页 */
+.hello{text-align:center;margin:6px 0 14px}
+.hello h1{margin:0;font-size:34px}
+.hello p{margin:4px 0 0;color:var(--muted)}
+.diffwrap{margin:0 auto 18px;max-width:720px;text-align:center}
+.diffbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.dbtn{background:#fff;border-radius:999px;padding:6px 16px;box-shadow:var(--shadow);font-weight:900;font-size:18px;color:var(--muted)}
+.dbtn.on{background:var(--green);color:#fff}
+.diffdesc{margin-top:8px;font-size:16px;color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:600px){.modes{grid-template-columns:1fr}}
+.mode{display:block;width:100%;background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:22px 18px 18px;text-align:center;border-top:10px solid var(--c)}
+.mode .em{font-size:52px;line-height:1.15}
+.mode h2{margin:6px 0 2px;font-size:25px}
+.mode p{margin:0;color:var(--muted);font-size:16px}
+.skills{margin:18px auto 0;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px 18px}
+.skills h3{margin:0 0 8px;font-size:19px}
+.sk{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:16px}
+.sk span:first-child{width:150px;flex:none}
+.sk .bar{flex:1;height:12px;background:#eceff8;border-radius:999px;overflow:hidden}
+.sk .bar i{display:block;height:100%;background:linear-gradient(90deg,#8be0b4,var(--green));border-radius:999px}
+.sk em{font-style:normal;color:var(--muted);width:70px;text-align:right;flex:none}
+details.tips{margin:18px auto 0;max-width:760px;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px 20px;font-size:17px;-webkit-user-select:text;user-select:text}
+details.tips summary{font-weight:900;cursor:pointer}
+details.tips li{margin:6px 0}
+
+/* 学一学 */
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.lesson{display:block;width:100%;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px;text-align:left;border-left:10px solid var(--c)}
+.lesson b{display:block;font-size:21px}
+.lesson small{display:block;font-size:15px}
+.lesson.locked{opacity:.55}
+.card{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:18px 18px 16px;margin-bottom:16px;-webkit-user-select:text;user-select:text}
+.card h2{margin:0 0 8px;font-size:26px}
+.card h3{margin:14px 0 6px;font-size:20px;color:var(--purple)}
+.card p{margin:6px 0}
+.rhyme{background:#fff6df;border-radius:16px;padding:10px 14px;font-weight:800;font-size:19px;margin:8px 0}
+.gtable{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:19px}
+.gtable td{background:#f6f8fd;padding:6px 12px}
+.gtable td:first-child{border-radius:12px 0 0 12px}
+.gtable td:last-child{border-radius:0 12px 12px 0}
+.hl{color:var(--pink);font-weight:900}
+.hl2{color:var(--blue);font-weight:900}
+.hl3{color:var(--green);font-weight:900}
+.x{color:var(--red);text-decoration:line-through}
+.nw{display:inline-block;white-space:nowrap;margin-right:12px}
+.ex{display:flex;align-items:center;gap:10px;background:#f6f8fd;border-radius:14px;padding:8px 12px;margin:6px 0}
+.ex .s{flex:1;font-size:21px}
+.ex .s small{display:block;font-size:15px}
+.say-btn{flex:none;width:40px;height:40px;border-radius:12px;background:#fff;box-shadow:var(--shadow);font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0}
+.chip{background:#fff;border:3px solid var(--line);border-radius:999px;padding:4px 14px;font-weight:800;font-size:19px}
+.chip.on{border-color:var(--blue);background:#eaf2ff}
+.reveal{min-height:56px;text-align:center;font-size:28px;font-weight:900;margin-top:6px}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+
+/* 题目通用 */
+.prompt{font-size:21px;text-align:center;margin:0 0 12px}
+.qdots{display:flex;justify-content:center;gap:6px;margin:0 0 12px}
+.qdots i{width:14px;height:14px;border-radius:50%;background:#dfe4f2}
+.qdots i.done{background:var(--green)}
+.qdots i.cur{background:var(--orange);transform:scale(1.25)}
+.tag{display:block;width:max-content;max-width:100%;margin:0 auto 10px;background:#fff;border-radius:999px;padding:3px 14px;box-shadow:var(--shadow);font-size:15px;font-weight:800;color:var(--muted)}
+.qbox{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:20px 16px;text-align:center;max-width:760px;margin:0 auto}
+.qsent{font-size:30px;font-weight:800;line-height:1.6}
+.qsent .gap{display:inline-block;min-width:90px;border-bottom:4px solid var(--purple);color:var(--purple);margin:0 4px;padding:0 6px}
+.qsent .gap.ok{color:var(--green);border-color:var(--green)}
+.qzh{font-size:17px;color:var(--muted);margin-top:4px}
+.opts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}
+.opt{min-width:120px;background:#fff;border-radius:18px;padding:10px 18px;box-shadow:var(--shadow);font-size:24px;font-weight:800}
+.opts.col{flex-direction:column;align-items:stretch;max-width:600px;margin-left:auto;margin-right:auto}
+.opts.col .opt{text-align:left;font-size:22px}
+.opt.right{background:var(--green);color:#fff}
+.opt.wrong{background:#ffe3e3;color:var(--red)}
+.opt[disabled]{cursor:default}
+.explain{margin:14px auto 0;max-width:680px;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-size:18px;text-align:left}
+.explain.good{border-left:8px solid var(--green)}
+.explain.bad{border-left:8px solid var(--orange)}
+.instr{display:inline-block;background:var(--purple);color:#fff;border-radius:12px;padding:2px 12px;font-size:18px;font-weight:900;margin-bottom:8px}
+
+/* 排一排 */
+.slots{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:70px;padding:12px;border:3px dashed #cdd5ee;border-radius:20px;margin:14px 0;background:#fbfcff}
+.slots.ok{border-color:var(--green);background:#ecfaf3}
+.slots.bad{border-color:var(--orange)}
+.pool{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:56px}
+.tile{background:#fff;border-radius:14px;padding:8px 16px;box-shadow:var(--shadow);font-size:24px;font-weight:800;color:var(--ink)}
+.slots .tile{background:#eaf2ff}
+.tile.used{visibility:hidden}
+
+.endcard{margin:20px auto 0;max-width:680px;background:#fff;border:4px solid #d6e4ff;border-radius:28px;padding:20px 16px;text-align:center;box-shadow:var(--shadow)}
+.endcard h3{margin:0 0 6px;font-size:26px}
+.review{text-align:left;margin:10px auto 0;max-width:560px}
+.review div{padding:6px 10px;border-bottom:2px dashed var(--line);font-size:18px}
+.overlay{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(47,51,84,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#fff;border-radius:28px;padding:22px;max-width:600px;width:100%;max-height:90vh;overflow:auto;text-align:center;animation:popIn .3s forwards}
+.modal h3{margin:0 0 6px;font-size:26px}
+@keyframes popIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:18px;font-size:18px;z-index:60;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;bottom:40px}
+.confetti i{position:fixed;top:-20px;width:10px;height:16px;border-radius:3px;z-index:80;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(var(--r))}}
+.floatStar{position:fixed;z-index:90;font-weight:900;font-size:22px;color:var(--orange);pointer-events:none;animation:floatUp 1s ease-out forwards}
+@keyframes floatUp{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media(max-width:600px){.qsent{font-size:24px}.tile{font-size:20px;padding:7px 12px}.opt{font-size:21px;min-width:96px}.sk span:first-child{width:118px}}
+
+/* 手机适配 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.topbar{position:-webkit-sticky;position:sticky;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+.toast.show{bottom:calc(40px + env(safe-area-inset-bottom))}
+.nojs{background:#fff6d6;border:3px solid #ffcf3f;border-radius:20px;padding:14px 16px;margin:0 0 16px;font-size:17px;line-height:1.7;text-align:left;-webkit-user-select:text;user-select:text}
+.nojs b{font-weight:900}
+.nojs-url{display:inline-block;margin:4px 0;font-size:19px;font-weight:900;color:#2a6ad4;word-break:break-all;-webkit-user-select:all;user-select:all}
+@media(max-width:600px){main{padding-left:12px;padding-right:12px}.topbar .title{font-size:19px}.iconbtn{width:42px;height:42px;font-size:20px}.pill{padding:5px 11px}.hello h1{font-size:28px}}
+@media(max-width:360px){body{font-size:18px}.topbar{gap:6px}.iconbtn{width:38px;height:38px;font-size:18px}}
+@media(max-width:600px){.card{padding:14px 12px}.card h2{font-size:22px}.card h3{font-size:18px}.gtable{font-size:16px}.gtable td{padding:6px 8px}.rhyme{font-size:17px}.ex{padding:8px 10px}.ex .s{font-size:18px}.ex .s small{font-size:14px}.opts.col .opt{font-size:19px;padding:10px 14px}.qbox{padding:16px 12px}.qzh{font-size:16px}.lnav .btn{font-size:16px;padding:10px 12px}.reveal{font-size:24px}}
+@media(max-width:380px){.qsent{font-size:21px}.tile{font-size:18px;padding:6px 10px}.opt{font-size:19px;min-width:84px;padding:9px 12px}.chip{font-size:17px;padding:3px 11px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="iconbtn" id="backBtn" aria-label="返回">⬅️</button>
+  <div class="title" id="title">🔤 英语小达人</div>
+  <span class="pill">⭐ <span id="starCount">0</span></span>
+  <button class="iconbtn" id="soundBtn" aria-label="声音开关">🔊</button>
+</header>
+
+<main>
+  <div class="nojs" id="nojs"><b>⚠️ 看到这段字，说明游戏没有运行起来</b><br>直接点开 html 文件，手机多半是“预览模式”，游戏动不了，所以按钮点不进去。<br>👉 <b>请用网址打开</b>（长按复制，粘贴到浏览器；或者发到微信里点开）：<br><a class="nojs-url" href="https://lsq-cell.github.io/kids-games/">https://lsq-cell.github.io/kids-games/</a><br>已经是用网址打开的还这样：浏览器太旧了，更新一下再试。</div>
+  <section class="screen on" id="home">
+    <div class="hello"><h1>🔤 英语小达人</h1><p class="en">be 动词 · 动词 · 正在做</p></div>
+    <div class="diffwrap"><div class="diffbar" id="homeDiff"></div><div class="diffdesc" id="diffDesc"></div></div>
+    <div class="modes">
+      <button class="mode" data-go="learn" style="--c:var(--teal)"><div class="em">📖</div><h2>学一学</h2><p>和爸爸妈妈一起看，一课一个小规则</p></button>
+      <button class="mode" data-go="quiz" style="--c:var(--pink)"><div class="em">🎯</div><h2>选一选</h2><p>空里填哪个词？am / is / are …</p></button>
+      <button class="mode" data-go="build" style="--c:var(--blue)"><div class="em">🧩</div><h2>排一排</h2><p>把单词排成一句话</p></button>
+      <button class="mode" data-go="change" style="--c:var(--purple)"><div class="em">🔄</div><h2>变变变</h2><p>变否定句、变问句、换主语</p></button>
+    </div>
+    <div class="skills" id="skills"></div>
+    <details class="tips">
+      <summary>👨‍👩‍👧 给家长的教学顺序（点开看）</summary>
+      <ol>
+        <li>先在「📖 学一学」里和孩子一起看一课，每个例句都可以点 🔊 听读音，让孩子跟读。</li>
+        <li>看完一课，就去「🎯 选一选」练 10 题。答错会弹出“为什么”，可以借这个机会再讲一遍。</li>
+        <li>「🧩 排一排」练语序：英语问句要把 is / are / do / does 放到最前面，这是孩子最容易乱的地方。</li>
+        <li>「🔄 变变变」最难：把一句话变成否定句、问句，或者换个主语（I → she），动词要跟着变。</li>
+        <li>难度：🌱 只练 be 动词（第 1～2 课）；🌿 加上动词和 do / does（第 3～4 课）；🌳 再加上“正在做”，还会混进学过的 me / him / my / his 这些代词（第 5 课）。</li>
+        <li>首页的“掌握情况”显示每个知识点的正确率，哪个低就回到对应的课再讲一讲。</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="screen" id="learn"><div id="learnBody"></div></section>
+  <section class="screen" id="quiz"><div id="quizBody"></div></section>
+  <section class="screen" id="build"><div id="buildBody"></div></section>
+  <section class="screen" id="change"><div id="changeBody"></div></section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+
+/* ---------- 存档 ---------- */
+const KEY='english-be-verbs-v1';
+const defaults=()=>({stars:0,level:1,sound:true,skills:{},lessonSeen:{}});
+let S=defaults();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defaults(),JSON.parse(raw));}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+
+const LEVELS={
+  1:{name:'🌱 入门',desc:'只练 be 动词：am / is / are，还有 be 的否定句和问句（第 1～2 课）'},
+  2:{name:'🌿 进阶',desc:'加上动词：he / she 后面动词加 s，do / does 的否定句和问句（第 3～4 课）'},
+  3:{name:'🌳 挑战',desc:'再加上“正在做”（is reading），还会混进 me / him / my / his 这些代词（第 5 课）'}
+};
+const SKILLS={be:'am / is / are',beq:'be 的否定和问句',v3:'动词加 s',do:'do / does',ing:'正在做 -ing',pron:'代词 I / me / my'};
+const SKILL_LV={be:1,beq:1,v3:2,do:2,ing:3,pron:3};
+const TITLES={home:'🔤 英语小达人',learn:'📖 学一学',quiz:'🎯 选一选',build:'🧩 排一排',change:'🔄 变变变'};
+function skillsFor(L){return Object.keys(SKILLS).filter(k=>SKILL_LV[k]<=L);}
+function recordSkill(k,ok){const s=S.skills[k]||(S.skills[k]={r:0,w:0});ok?s.r++:s.w++;save();}
+
+/* ---------- 声音和朗读 ---------- */
+let actx=null;
+function tone(freqs,dur,type,gap){
+  if(!S.sound)return;
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    freqs.forEach((f,i)=>{
+      const o=actx.createOscillator(),g=actx.createGain(),t=actx.currentTime+i*(gap||.09),d=dur||.12;
+      o.type=type||'sine';o.frequency.value=f;
+      g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+      o.connect(g);g.connect(actx.destination);o.start(t);o.stop(t+d+.03);
+    });
+  }catch(e){}
+}
+const sfx={tap:()=>tone([660],.05,'triangle'),yay:()=>tone([523,659,784,1047],.2,'sine',.1),soft:()=>tone([392,349],.12,'triangle',.1),star:()=>tone([988,1319],.1,'sine',.08)};
+let enVoice=null;
+function pickVoice(){
+  if(!('speechSynthesis' in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_|$)/i.test(v.lang));
+  enVoice=vs.find(v=>/en-US/i.test(v.lang)&&/Samantha|Google US|Aria|Jenny|Ava|Allison/i.test(v.name))||vs.find(v=>/en-US/i.test(v.lang))||vs[0]||null;
+}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(text){
+  if(!('speechSynthesis' in window)){toast('这个浏览器不能朗读，换 Safari 或 Chrome 试试');return;}
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text.replace(/_+/g,' '));
+    u.lang='en-US';if(enVoice)u.voice=enVoice;u.rate=.82;u.pitch=1.05;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function sayBtn(text){return `<button class="say-btn" data-say="${esc(text)}" aria-label="朗读">🔊</button>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();speak(b.dataset.say);}});
+
+/* ---------- 通用小工具 ---------- */
+let toastT;
+function toast(html,ms){const t=$('#toast');t.innerHTML=html;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),ms||2200);}
+function confetti(n){
+  const colors=['#ff6f9c','#ff9f2e','#ffcf3f','#2fb37a','#4a8dff','#8d6bff'];
+  const box=document.createElement('div');box.className='confetti';
+  for(let i=0;i<(n||70);i++){
+    const p=document.createElement('i');
+    p.style.left=Math.random()*100+'vw';p.style.background=pick(colors);
+    p.style.animationDuration=(1.6+Math.random()*1.4)+'s';p.style.animationDelay=Math.random()*.4+'s';
+    p.style.setProperty('--r',(Math.random()*900-450)+'deg');box.appendChild(p);
+  }
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3600);
+}
+function bump(el,cls){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);}
+function updateBar(){$('#starCount').textContent=S.stars;$('#soundBtn').textContent=S.sound?'🔊':'🔇';}
+function addStars(n){
+  if(!n||n<=0)return;
+  S.stars+=n;save();updateBar();
+  const r=$('.pill').getBoundingClientRect();
+  const f=document.createElement('div');f.className='floatStar';f.textContent='+'+n+' ⭐';
+  f.style.left=(r.left+r.width/2-26)+'px';f.style.top=(r.bottom+4)+'px';
+  document.body.appendChild(f);setTimeout(()=>f.remove(),1100);sfx.star();
+}
+function modal(html){
+  const o=document.createElement('div');o.className='overlay';o.innerHTML=`<div class="modal">${html}</div>`;
+  o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.remove();});
+  document.body.appendChild(o);return o;
+}
+const dotsHTML=(n,total)=>`<div class="qdots">${Array.from({length:total},(_,i)=>`<i class="${i<n?'done':i===n?'cur':''}"></i>`).join('')}</div>`;
+
+/* ---------- 页面切换 ---------- */
+let cur='home';
+function show(id,arg){
+  cur=id;
+  if('speechSynthesis' in window)speechSynthesis.cancel();
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  $('#backBtn').style.visibility=id==='home'?'hidden':'visible';
+  $('#title').textContent=TITLES[id];
+  window.scrollTo(0,0);
+  if(id==='home')renderHome();
+  if(id==='learn')renderLearn(arg);
+  if(id==='quiz')setupQuiz(arg);
+  if(id==='build')setupBuild();
+  if(id==='change')setupChange();
+}
+function renderHome(){
+  $('#homeDiff').innerHTML=[1,2,3].map(l=>`<button class="dbtn${S.level===l?' on':''}" data-l="${l}">${LEVELS[l].name}</button>`).join('');
+  $('#diffDesc').textContent='难度：'+LEVELS[S.level].desc;
+  $$('#homeDiff .dbtn').forEach(b=>b.addEventListener('click',()=>{S.level=+b.dataset.l;save();sfx.tap();renderHome();}));
+  $('#skills').innerHTML='<h3>📊 掌握情况</h3>'+Object.keys(SKILLS).map(k=>{
+    const s=S.skills[k]||{r:0,w:0},n=s.r+s.w,pct=n?Math.round(s.r/n*100):0,lock=SKILL_LV[k]>S.level;
+    return `<div class="sk" style="${lock?'opacity:.45':''}"><span>${SKILLS[k]}</span><span class="bar"><i style="width:${pct}%"></i></span><em>${n?pct+'%':lock?'🔒':'还没练'}</em></div>`;
+  }).join('')+`<div class="row" style="margin-top:6px"><button class="linkbtn" id="resetAll">清空记录</button></div>`;
+  $('#resetAll').addEventListener('click',()=>{if(confirm('确定清空所有星星和答题记录吗？')){S=defaults();save();updateBar();renderHome();}});
+}
+/* ==========================================================
+   语法素材：主语、be 后面的内容、动词
+   p：1s=I  2=you  3s=he/she/it 一个人或一个东西  1p=we  3p=they
+   ========================================================== */
+const PRON={
+  I:{s:'I',o:'me',p:'my',zh:'我',per:'1s'},you:{s:'you',o:'you',p:'your',zh:'你',per:'2'},
+  he:{s:'he',o:'him',p:'his',zh:'他',per:'3s'},she:{s:'she',o:'her',p:'her',zh:'她',per:'3s'},
+  it:{s:'it',o:'it',p:'its',zh:'它',per:'3s'},we:{s:'we',o:'us',p:'our',zh:'我们',per:'1p'},
+  they:{s:'they',o:'them',p:'their',zh:'他们',per:'3p'}
+};
+/* pr：换成代词是哪个（问答时用）；animal：是不是小动物 */
+const SUBJ=[
+  {en:'I',zh:'我',pr:'I'},{en:'you',zh:'你',pr:'you'},{en:'he',zh:'他',pr:'he'},{en:'she',zh:'她',pr:'she'},
+  {en:'we',zh:'我们',pr:'we'},{en:'they',zh:'他们',pr:'they'},
+  {en:'Tom',zh:'汤姆',pr:'he',noun:1},{en:'Lily',zh:'莉莉',pr:'she',noun:1},{en:'my mom',zh:'我妈妈',pr:'she',noun:1},
+  {en:'my dad',zh:'我爸爸',pr:'he',noun:1},{en:'Tom and Lily',zh:'汤姆和莉莉',pr:'they',noun:1},
+  {en:'my friends',zh:'我的朋友们',pr:'they',noun:1},{en:'Lily and I',zh:'莉莉和我',pr:'we',noun:1}
+];
+const ANIM=[{en:'it',zh:'它',pr:'it',animal:1},{en:'the cat',zh:'这只猫',pr:'it',noun:1,animal:1},{en:'the dog',zh:'这只小狗',pr:'it',noun:1,animal:1},{en:'the cats',zh:'这些猫',pr:'they',noun:1,animal:1}];
+const per=s=>PRON[s.pr].per;
+const is3s=s=>per(s)==='3s';
+const beOf=s=>per(s)==='1s'?'am':is3s(s)?'is':'are';
+const beNot=s=>per(s)==='1s'?'am not':is3s(s)?"isn't":"aren't";
+const doOf=s=>is3s(s)?'does':'do';
+const dontOf=s=>is3s(s)?"doesn't":"don't";
+/* 为什么用这个 be / 动词：给孩子看的解释 */
+function whoSays(s){
+  const P=PRON[s.pr];
+  if(!s.noun)return `主语是 <b>${s.en}</b>（${P.zh}）`;
+  return `<b>${s.en}</b>（${s.zh}）就是 <b>${P.s}</b>`;
+}
+
+/* be 后面：形容词 / 名词 / 地点。sg/pl：只能跟单数还是复数；an：小动物也能用 */
+const COMP=[
+  {en:'happy',zh:'开心',k:'adj',an:1},{en:'tall',zh:'高',k:'adj'},{en:'hungry',zh:'饿',k:'adj',an:1},
+  {en:'tired',zh:'累',k:'adj',an:1},{en:'busy',zh:'忙',k:'adj'},{en:'cute',zh:'可爱',k:'adj',an:1},{en:'sad',zh:'难过',k:'adj',an:1},
+  {en:'a student',zh:'学生',k:'n',sg:1},{en:'a good friend',zh:'好朋友',k:'n',sg:1},{en:'a doctor',zh:'医生',k:'n',sg:1},
+  {en:'students',zh:'学生',k:'n',pl:1},{en:'good friends',zh:'好朋友',k:'n',pl:1},
+  {en:'at home',zh:'在家',k:'place',an:1},{en:'in the classroom',zh:'在教室里',k:'place'},{en:'in the park',zh:'在公园里',k:'place',an:1},{en:'at school',zh:'在学校',k:'place'}
+];
+function compFor(s){
+  return COMP.filter(c=>{
+    if(s.animal&&!c.an)return false;
+    const pl=['1p','3p'].includes(per(s));
+    if(c.sg&&(pl))return false;
+    if(c.pl&&!pl)return false;
+    return true;
+  });
+}
+function beZh(s,c,form){
+  const base=c.k==='adj'?(form==='neg'?'不'+c.zh:'很'+c.zh):c.k==='n'?(form==='neg'?'不是':'是')+c.zh:(form==='neg'?'不':'')+c.zh;
+  return s.zh+base+(form==='q'?'吗？':'。');
+}
+
+/* 动词：b 原形，s 加 s 的样子，ing 正在做的样子（null 表示一般不用 -ing），o 后面的词 */
+const VERBS=[
+  {b:'play',s:'plays',ing:'playing',o:'football',zh:'踢足球'},
+  {b:'watch',s:'watches',ing:'watching',o:'TV',zh:'看电视'},
+  {b:'read',s:'reads',ing:'reading',o:'books',zh:'看书'},
+  {b:'go',s:'goes',ing:'going',o:'to school',zh:'去上学'},
+  {b:'do',s:'does',ing:'doing',o:'homework',zh:'做作业'},
+  {b:'have',s:'has',ing:'having',o:'breakfast',zh:'吃早饭'},
+  {b:'study',s:'studies',ing:'studying',o:'English',zh:'学英语'},
+  {b:'like',s:'likes',ing:null,o:'apples',zh:'喜欢苹果',nt:1},
+  {b:'swim',s:'swims',ing:'swimming',o:'',zh:'游泳'},
+  {b:'fly',s:'flies',ing:'flying',o:'a kite',zh:'放风筝'},
+  {b:'wash',s:'washes',ing:'washing',o:'{pos} face',zh:'洗脸'},
+  {b:'brush',s:'brushes',ing:'brushing',o:'{pos} teeth',zh:'刷牙'},
+  {b:'ride',s:'rides',ing:'riding',o:'a bike',zh:'骑自行车'},
+  {b:'make',s:'makes',ing:'making',o:'a cake',zh:'做蛋糕'},
+  {b:'run',s:'runs',ing:'running',o:'',zh:'跑步'},
+  {b:'dance',s:'dances',ing:'dancing',o:'',zh:'跳舞'},
+  {b:'sing',s:'sings',ing:'singing',o:'a song',zh:'唱歌'}
+];
+const AVERBS=[
+  {b:'sleep',s:'sleeps',ing:'sleeping',o:'',zh:'睡觉'},
+  {b:'run',s:'runs',ing:'running',o:'',zh:'跑'},
+  {b:'drink',s:'drinks',ing:'drinking',o:'water',zh:'喝水'},
+  {b:'play',s:'plays',ing:'playing',o:'with a ball',zh:'玩球'},
+  {b:'eat',s:'eats',ing:'eating',o:'fish',zh:'吃鱼'}
+];
+const TIMES=[{en:'every day',zh:'每天'},{en:'after school',zh:'放学后'},{en:'on Sundays',zh:'每个星期天'},{en:'in the morning',zh:'每天早上'}];
+const vObj=(v,s)=>v.o.replace('{pos}',PRON[s.pr].p);
+const verbsFor=s=>s.animal?AVERBS:VERBS;
+/* 加 s 的规则，用来出拼写题和解释 */
+function sRule(v){
+  if(v.b==='have')return 'have 是特殊的，变成 <b>has</b>';
+  if(/(s|x|ch|sh|o)$/.test(v.b))return `${v.b} 以 ${v.b.match(/(s|x|ch|sh|o)$/)[0]} 结尾，加 <b>es</b>：${v.s}`;
+  if(/[^aeiou]y$/.test(v.b))return `${v.b} 是辅音字母 + y 结尾，变 y 为 i 再加 es：${v.s}`;
+  return `直接加 <b>s</b>：${v.s}`;
+}
+function ingRule(v){
+  if(/e$/.test(v.b)&&v.b!=='see')return `${v.b} 以不发音的 e 结尾，去掉 e 再加 ing：${v.ing}`;
+  if(v.ing===v.b+v.b.slice(-1)+'ing')return `${v.b} 是“辅音 + 元音 + 辅音”结尾，双写最后一个字母再加 ing：${v.ing}`;
+  return `直接加 <b>ing</b>：${v.ing}`;
+}
+const ingTricky=v=>!!v.ing&&v.ing!==v.b+'ing';
+const wrongS=v=>v.b==='have'?'haves':v.b+'s';
+const wrongIng=v=>/e$/.test(v.b)?v.b+'ing':v.ing===v.b+v.b.slice(-1)+'ing'?v.b+'ing':v.b+v.b.slice(-1)+'ing';
+
+/* 组一个完整的句子：返回英文、中文、切好的词块（排一排用） */
+function sent(o){
+  /* o: {kind:'be'|'do'|'ing', s, c|v, form:'pos'|'neg'|'q', time} */
+  const s=o.s,S=s.en;let w,zh;
+  if(o.kind==='be'){
+    const c=o.c;
+    if(o.form==='q')w=[beOf(s),S,c.en];
+    else if(o.form==='neg')w=[S,beNot(s),c.en];
+    else w=[S,beOf(s),c.en];
+    zh=beZh(s,c,o.form);
+  }else if(o.kind==='do'){
+    const v=o.v,ob=vObj(v,s);
+    if(o.form==='q')w=[doOf(s),S,v.b,ob];
+    else if(o.form==='neg')w=[S,dontOf(s),v.b,ob];
+    else w=[S,is3s(s)?v.s:v.b,ob,o.time?o.time.en:''];
+    zh=s.zh+(o.form==='pos'&&o.time?o.time.zh:'')+(o.form==='neg'?'不':'')+v.zh+(o.form==='q'?'吗？':'。');
+  }else{
+    const v=o.v,ob=vObj(v,s);
+    if(o.form==='q')w=[beOf(s),S,v.ing,ob];
+    else if(o.form==='neg')w=[S,beNot(s),v.ing,ob];
+    else w=[o.look?'look!':'',S,beOf(s),v.ing,ob,o.look?'':'now'];
+    zh=(o.look&&o.form==='pos'?'看！':'')+s.zh+(o.form==='pos'&&!o.look?'现在':'')+(o.form==='neg'?'没在':'正在')+v.zh+(o.form==='q'?'吗？':'。');
+  }
+  w=w.filter(Boolean);
+  return {words:w,en:fmt(w,o.form==='q'),zh};
+}
+/* 首字母大写、加标点 */
+function fmt(words,q){
+  const w=words.slice();
+  let i=0;if(w[0]==='look!'){w[0]='Look!';i=1;}
+  w[i]=cap(w[i]);
+  return w.join(' ')+(q?'?':'.');
+}
+/* 简短回答 Yes, he is. */
+function shortAns(s,aux,yes){
+  const P=s.pr==='you'?PRON.I:PRON[s.pr];
+  let a=aux;
+  if(s.pr==='you')a=aux==='are'?'am':aux;
+  if(s.pr==='I')return null;
+  if(!yes)a=a==='am'?'am not':a==='is'?"isn't":a==='are'?"aren't":a==='does'?"doesn't":"don't";
+  return `${yes?'Yes':'No'}, ${P.s==='I'?'I':P.s} ${a}.`;
+}
+const randS=(opt)=>{
+  opt=opt||{};let pool=SUBJ.slice();
+  if(opt.animals!==false&&Math.random()<(opt.animalP||.15))pool=ANIM.slice();
+  if(opt.noI)pool=pool.filter(s=>s.pr!=='I');
+  if(opt.only)pool=pool.filter(opt.only);
+  return pick(pool);
+};
+/* ==========================================================
+   📖 学一学：六课，家长带着看
+   ========================================================== */
+const ex=(en,zh)=>`<div class="ex"><div class="s en">${en}<small>${zh}</small></div>${sayBtn(en.replace(/<[^>]+>/g,''))}</div>`;
+const LESSONS=[
+ {id:1,skill:'be',c:'var(--teal)',t:'第 1 课　be 动词：am / is / are',sub:'“是”“在”“很……”都要用 be',lv:1,html:()=>`
+  <p>英语里说“我是学生”“她很开心”“他们在公园”，中间都要放一个 <b>be 动词</b>。be 有三个样子：<span class="hl">am</span>、<span class="hl">is</span>、<span class="hl">are</span>，用哪个要看前面的主语（就是学过的 I、you、he……）。</p>
+  <div class="rhyme">🎵 我（I）用 am，你（you）用 are，<br>　 is 跟着他她它（he she it）；<br>　 一个人用 is，两个以上全用 are。</div>
+  <table class="gtable en">
+   <tr><td>I</td><td><span class="hl">am</span></td><td><small>I'm</small></td></tr>
+   <tr><td>you</td><td><span class="hl">are</span></td><td><small>you're</small></td></tr>
+   <tr><td>he / she / it</td><td><span class="hl">is</span></td><td><small>he's / she's / it's</small></td></tr>
+   <tr><td>we / you / they</td><td><span class="hl">are</span></td><td><small>we're / they're</small></td></tr>
+  </table>
+  <h3>名字也一样：先想它是 he、she、it 还是 they</h3>
+  <p>Tom（= he）<span class="hl">is</span>，my mom（= she）<span class="hl">is</span>，the cat（= it）<span class="hl">is</span>；Tom and Lily（两个人 = they）<span class="hl">are</span>，Lily and I（= we）<span class="hl">are</span>。</p>
+  ${ex('I <span class="hl">am</span> a student.','我是学生。')}
+  ${ex('She <span class="hl">is</span> happy.','她很开心。')}
+  ${ex('Tom <span class="hl">is</span> in the classroom.','汤姆在教室里。')}
+  ${ex('They <span class="hl">are</span> good friends.','他们是好朋友。')}
+  <h3>🎯 点一点：这个主语用哪个 be？</h3>
+  <div class="chips en" id="beChips">${['I','you','he','she','it','we','they','Tom','my mom','the cat','Tom and Lily','Lily and I'].map(x=>`<button class="chip" data-s="${x}">${x}</button>`).join('')}</div>
+  <div class="reveal en" id="beReveal"><small style="font-size:16px">先让孩子说，再点开看对不对</small></div>`},
+ {id:2,skill:'beq',c:'var(--green)',t:'第 2 课　be 的否定句和问句',sub:'is not / Is he …? Yes, he is.',lv:1,html:()=>`
+  <h3>① 否定句：be 后面加 not</h3>
+  <table class="gtable en">
+   <tr><td>I am</td><td>→</td><td>I am <span class="hl">not</span></td><td><small>I'm not</small></td></tr>
+   <tr><td>he is</td><td>→</td><td>he is <span class="hl">not</span></td><td><small>he <span class="hl">isn't</span></small></td></tr>
+   <tr><td>they are</td><td>→</td><td>they are <span class="hl">not</span></td><td><small>they <span class="hl">aren't</span></small></td></tr>
+  </table>
+  ${ex('He <span class="hl">isn\'t</span> tall.','他不高。')}
+  ${ex('We <span class="hl">aren\'t</span> at home.','我们不在家。')}
+  <h3>② 问句：把 be 搬到最前面</h3>
+  <div class="rhyme">🎵 变问句，很简单，be 动词跳到最前边，句号变成问号。</div>
+  ${ex('He is tall. → <span class="hl">Is</span> he tall?','他很高。→ 他很高吗？')}
+  ${ex('They are students. → <span class="hl">Are</span> they students?','他们是学生。→ 他们是学生吗？')}
+  <h3>③ 回答：用代词，be 跟着变</h3>
+  <p>回答的时候，名字要换成代词（就是学过的主格！）：</p>
+  ${ex('Is <b>Tom</b> tall? — Yes, <b>he</b> is.','汤姆高吗？——是的，他高。')}
+  ${ex('Is <b>your mom</b> at home? — No, <b>she</b> isn\'t.','你妈妈在家吗？——不，她不在。')}
+  ${ex('Are <b>you</b> happy? — Yes, <b>I</b> <span class="hl">am</span>.','你开心吗？——是的，我开心。')}
+  <p>⚠️ 问 you，要用 <b>I</b> 来回答，be 也从 are 变成 <b>am</b>。</p>`},
+ {id:3,skill:'v3',c:'var(--blue)',t:'第 3 课　动词：he / she / it 后面加 s',sub:'I play → he plays',lv:2,html:()=>`
+  <p><b>动词</b>就是“做的事”：play 玩，read 读，eat 吃，go 去，like 喜欢……</p>
+  <p>说<b>每天都做、经常做</b>的事，主语是 I / you / we / they 时，动词<b>不变</b>；主语是 <b>he / she / it</b>（或者一个人、一个东西）时，动词要<b>加 s</b>。</p>
+  <div class="rhyme">🎵 他她它，一个人，动词后面长尾巴（加 s）。</div>
+  ${ex('I <span class="hl2">play</span> football every day.','我每天踢足球。')}
+  ${ex('He <span class="hl">plays</span> football every day.','他每天踢足球。')}
+  ${ex('My mom <span class="hl">likes</span> apples.','我妈妈喜欢苹果。')}
+  ${ex('Tom and Lily <span class="hl2">like</span> apples.','汤姆和莉莉喜欢苹果。')}
+  <h3>加 s 的规则</h3>
+  <table class="gtable en">
+   <tr><td>一般直接加 s</td><td>play → play<span class="hl">s</span>　read → read<span class="hl">s</span></td></tr>
+   <tr><td>s / x / ch / sh / o 结尾加 es</td><td>watch → watch<span class="hl">es</span>　wash → wash<span class="hl">es</span>　go → go<span class="hl">es</span>　do → do<span class="hl">es</span></td></tr>
+   <tr><td>辅音 + y：变 y 为 i 加 es</td><td>study → stud<span class="hl">ies</span>　fly → fl<span class="hl">ies</span></td></tr>
+   <tr><td>特殊</td><td>have → <span class="hl">has</span></td></tr>
+  </table>
+  <h3>和代词连起来</h3>
+  ${ex('I wash <b>my</b> face. → She wash<span class="hl">es</span> <b>her</b> face.','我洗脸。→ 她洗脸。（my 也要跟着变成 her）')}`},
+ {id:4,skill:'do',c:'var(--purple)',t:'第 4 课　do / does：动词的否定句和问句',sub:"don't / doesn't / Does she …?",lv:2,html:()=>`
+  <p>有动词的句子（play、like……）不能用 be 来变否定和问句，要请小帮手 <span class="hl">do</span> 和 <span class="hl">does</span>。</p>
+  <div class="rhyme">🎵 I you we they 用 do，he she it 用 does；<br>　 does 一出来，动词的 s 尾巴交给它，动词变回原样。</div>
+  <h3>① 否定句</h3>
+  ${ex('I like apples. → I <span class="hl">don\'t</span> like apples.','我不喜欢苹果。')}
+  ${ex('She likes apples. → She <span class="hl">doesn\'t</span> <span class="hl2">like</span> apples.','她不喜欢苹果。（likes 变回 like）')}
+  <h3>② 问句：do / does 放最前面</h3>
+  ${ex('<span class="hl">Do</span> you play football? — Yes, I <span class="hl">do</span>.','你踢足球吗？——是的，我踢。')}
+  ${ex('<span class="hl">Does</span> Tom <span class="hl2">play</span> football? — No, he <span class="hl">doesn\'t</span>.','汤姆踢足球吗？——不，他不踢。')}
+  <h3>⚠️ be 和 do 不能一起用</h3>
+  <p class="en"><span class="x">He is like apples.</span> → He likes apples.<br><span class="x">Are you like cats?</span> → Do you like cats?<br><span class="x">Does she happy?</span> → Is she happy?</p>
+  <p>判断方法：句子里有没有动词（play、like、go……）？<b>有动词</b>用 do / does，<b>没有动词</b>（是、在、很……）用 am / is / are。</p>`},
+ {id:5,skill:'ing',c:'var(--orange)',t:'第 5 课　正在做：am / is / are + -ing',sub:'Look! She is reading.',lv:3,html:()=>`
+  <p>说“<b>现在正在做</b>”的事，用 <span class="hl">be 动词 + 动词ing</span>。be 还是按第 1 课来选。</p>
+  <div class="rhyme">🎵 正在做，看现在，am is are 带着 ing 来。</div>
+  ${ex('Look! She <span class="hl">is reading</span>.','看！她正在看书。')}
+  ${ex('I <span class="hl">am doing</span> homework now.','我现在正在做作业。')}
+  ${ex('They <span class="hl">are playing</span> football now.','他们现在正在踢足球。')}
+  <h3>加 ing 的规则</h3>
+  <table class="gtable en">
+   <tr><td>一般直接加 ing</td><td>read → read<span class="hl">ing</span>　play → play<span class="hl">ing</span></td></tr>
+   <tr><td>不发音的 e 结尾，去 e 加 ing</td><td>make → mak<span class="hl">ing</span>　ride → rid<span class="hl">ing</span>　dance → danc<span class="hl">ing</span></td></tr>
+   <tr><td>重读闭音节，双写最后一个字母</td><td>swim → swim<span class="hl">ming</span>　run → run<span class="hl">ning</span></td></tr>
+  </table>
+  <h3>每天做 还是 正在做？看时间词</h3>
+  ${ex('He <span class="hl2">plays</span> football <b>every day</b>.','他每天踢足球。（经常做 → 加 s）')}
+  ${ex('He <span class="hl">is playing</span> football <b>now</b>.','他现在正在踢足球。（正在做 → is + ing）')}
+  <p>⚠️ 常见错误：<span class="x en">He playing.</span>（少了 is）<span class="x en">He is plays.</span>（is 后面要用 ing）</p>
+  <p>问句和否定句：和 be 一样，把 be 搬到前面、在 be 后面加 not：<span class="en"><b>Is</b> he reading? He <b>isn't</b> reading.</span></p>`},
+ {id:6,skill:'pron',c:'var(--pink)',t:'第 6 课　复习代词：I / me / my 放在哪',sub:'He likes her. This is his bag.',lv:3,html:()=>`
+  <table class="gtable en">
+   <tr><td><b>主格</b><br><small>放在最前面，做事的人</small></td><td>I　you　he　she　it　we　they</td></tr>
+   <tr><td><b>宾格</b><br><small>放在动词、with 后面</small></td><td>me　you　him　her　it　us　them</td></tr>
+   <tr><td><b>物主代词</b><br><small>“谁的”，后面跟东西</small></td><td>my　your　his　her　its　our　their</td></tr>
+  </table>
+  ${ex('<b>He</b> likes <b>her</b>.','他喜欢她。（he 在前做事，her 在动词后面）')}
+  ${ex('<b>She</b> helps <b>him</b> every day.','她每天帮助他。')}
+  ${ex('This is <b>his</b> bag.','这是他的书包。')}
+  ${ex('<b>We</b> are happy. <b>They</b> play with <b>us</b>.','我们很开心。他们和我们一起玩。')}
+  <p>⚠️ 主格后面的 be 和动词也要跟着变：<span class="en"><b>She is</b> … / <b>She likes</b> …</span>，不能说 <span class="x en">Her is</span> 或 <span class="x en">Him likes</span>。</p>`}
+];
+const lessonById=id=>LESSONS.find(l=>l.id===id);
+function renderLearn(id){
+  if(!id){
+    $('#learnBody').innerHTML=`<div class="prompt">一课一个小规则。家长先读给孩子听，例句点 🔊 跟读。</div>
+     <div class="lessons">${LESSONS.map(l=>`<button class="lesson${l.lv>S.level?' locked':''}" data-l="${l.id}" style="--c:${l.c}"><b>${S.lessonSeen[l.id]?'✅ ':''}${l.t}</b><small class="en">${l.sub}</small>${l.lv>S.level?`<small>（${LEVELS[l.lv].name} 难度会考到）</small>`:''}</button>`).join('')}</div>`;
+    $$('#learnBody .lesson').forEach(b=>b.addEventListener('click',()=>{sfx.tap();renderLearn(+b.dataset.l);window.scrollTo(0,0);}));
+    return;
+  }
+  const L=lessonById(id);S.lessonSeen[id]=1;save();
+  const prev=lessonById(id-1),next=lessonById(id+1);
+  $('#learnBody').innerHTML=`<div class="card" style="border-top:8px solid ${L.c}"><h2>${L.t}</h2>${L.html()}</div>
+   <div class="row"><button class="btn big green" id="lPractice">🎯 练一练这一课（6 题）</button></div>
+   <div class="lnav" style="margin-top:18px">
+    ${prev?`<button class="btn ghost" data-l="${prev.id}">⬅ 第 ${prev.id} 课</button>`:'<span></span>'}
+    <button class="btn ghost" data-l="0">📚 课程列表</button>
+    ${next?`<button class="btn ghost" data-l="${next.id}">第 ${next.id} 课 ➡</button>`:'<span></span>'}
+   </div>`;
+  /* 表格里“play → plays”这样的一组不要从中间断行（手机上窄） */
+  $$('#learnBody .gtable td').forEach(td=>{if(td.innerHTML.indexOf('　')>=0)td.innerHTML=td.innerHTML.split('　').map(x=>`<span class="nw">${x}</span>`).join(' ');});
+  $$('#learnBody .lnav [data-l]').forEach(b=>b.addEventListener('click',()=>{renderLearn(+b.dataset.l||0);window.scrollTo(0,0);}));
+  $('#lPractice').addEventListener('click',()=>show('quiz',L.skill));
+  if(id===1){
+    $$('#beChips .chip').forEach(b=>b.addEventListener('click',()=>{
+      $$('#beChips .chip').forEach(x=>x.classList.toggle('on',x===b));
+      const s=[...SUBJ,...ANIM].find(x=>x.en===b.dataset.s);
+      $('#beReveal').innerHTML=`${cap(s.en)} <span class="hl">${beOf(s)}</span><br><small style="font-size:16px">${s.noun?`${s.en} = ${PRON[s.pr].s}，`:''}${beOf(s)==='am'?'I 专用 am':beOf(s)==='is'?'一个人或一个东西用 is':'you 和两个以上用 are'}</small>`;
+      speak(`${s.en} ${beOf(s)}`);
+    }));
+  }
+}
+/* ==========================================================
+   🎯 选一选：出题
+   每题：{skill, html（带空的句子）, zh, opts, ans, full（完整句子）, why}
+   ========================================================== */
+const G='<span class="gap">___</span>';
+const beWhy=b=>b==='am'?'I 专用 am':b==='is'?'一个人或一个东西用 is':'you 和两个以上用 are';
+const qSubj=()=>randS({only:s=>!['I','we'].includes(s.pr)});
+const OV=[{b:'like',s:'likes',zh:'喜欢{x}'},{b:'help',s:'helps',zh:'帮助{x}'},{b:'love',s:'loves',zh:'爱{x}'},{b:'play with',s:'plays with',zh:'和{x}一起玩'},{b:'wait for',s:'waits for',zh:'等{x}'},{b:'look at',s:'looks at',zh:'看着{x}'}];
+const THINGS=[{en:'bag',zh:'书包'},{en:'book',zh:'书'},{en:'ball',zh:'球'},{en:'pencil',zh:'铅笔'},{en:'kite',zh:'风筝'}];
+const uniq=a=>a.filter((x,i)=>a.indexOf(x)===i);
+const fill=(opts,ans)=>uniq([ans,...opts]);
+function qMake(skill){
+  const L=S.level;
+  if(skill==='be'){
+    const s=randS(),c=pick(compFor(s)),b=beOf(s);
+    return {skill,html:`${cap(s.en)} ${G} ${c.en}.`,zh:beZh(s,c,'pos'),opts:['am','is','are'],ans:b,full:sent({kind:'be',s,c,form:'pos'}).en,
+      why:`${whoSays(s)}，${beWhy(b)}，所以用 <b>${b}</b>。`};
+  }
+  if(skill==='beq'){
+    const t=pick(['neg','q','ans']);
+    if(t==='neg'){
+      const s=randS(),c=pick(compFor(s)),a=beNot(s);
+      return {skill,html:`${cap(s.en)} ${G} ${c.en}.`,zh:beZh(s,c,'neg'),opts:shuffle(uniq(['am not',"isn't","aren't",...(L>=2?[dontOf(s)]:[])])),ans:a,full:sent({kind:'be',s,c,form:'neg'}).en,
+        why:`否定句：be 后面加 not。${whoSays(s)}，用 ${beOf(s)}，所以是 <b>${a}</b>。${L>=2?'这句没有动词（play、like……），不能用 don\'t / doesn\'t。':''}`};
+    }
+    if(t==='q'){
+      const s=qSubj(),c=pick(compFor(s)),b=beOf(s);
+      return {skill,html:`${G} ${s.en} ${c.en}?`,zh:beZh(s,c,'q'),opts:['Am','Is','Are',...(L>=2?['Do','Does']:[])],ans:cap(b),full:sent({kind:'be',s,c,form:'q'}).en,
+        why:`问句：把 be 搬到最前面。${whoSays(s)}，用 <b>${cap(b)}</b>。${L>=2?'这句没有动词，用 be 不用 do。':''}`};
+    }
+    const s=qSubj(),c=pick(compFor(s)),b=beOf(s),yes=Math.random()<.6;
+    const ans=shortAns(s,b,yes),P=s.pr==='you'?PRON.I:PRON[s.pr];
+    const ds=[];
+    if(s.pr==='you')ds.push(yes?'Yes, you are.':"No, you aren't.",yes?'Yes, I is.':"No, I isn't.",yes?'Yes, me am.':"No, me am not.");
+    else{
+      const ob=P.o!==P.s?P.o:null,wb=b==='is'?'are':'is';
+      if(ob)ds.push(yes?`Yes, ${ob} ${b}.`:`No, ${ob} ${beNot(s)}.`);
+      ds.push(yes?`Yes, ${P.s} ${wb}.`:`No, ${P.s} ${wb==='is'?"isn't":"aren't"}.`);
+      if(L>=2)ds.push(yes?`Yes, ${P.s} ${doOf(s)}.`:`No, ${P.s} ${dontOf(s)}.`);
+    }
+    return {skill,col:1,html:`${sent({kind:'be',s,c,form:'q'}).en}<br><small>${yes?'✔ 是的':'✘ 不是'}，怎么回答？</small>`,zh:beZh(s,c,'q'),opts:shuffle(fill(ds,ans)).slice(0,4),ans,full:ans,
+      why:`回答要用代词：${s.pr==='you'?'问 you，用 <b>I</b> 回答，be 变成 <b>am</b>':`${s.noun?s.en+' 换成 ':''}<b>${P.s}</b>，用 ${b}`}，所以是 <b>${ans}</b>。`};
+  }
+  if(skill==='v3'){
+    const s=randS(),v=pick(verbsFor(s)),o=vObj(v,s),t=v.nt?null:pick(TIMES),te=t?' '+t.en:'';
+    const spell=is3s(s)&&v.s!==v.b+'s'&&Math.random()<.5;
+    const ans=is3s(s)?v.s:v.b;
+    const full=sent({kind:'do',s,v,form:'pos',time:t}).en;
+    if(spell)return {skill,html:`${cap(s.en)} ${G}${o?' '+o:''}${te}. <small>(${v.b})</small>`,zh:sent({kind:'do',s,v,form:'pos',time:t}).zh,opts:shuffle(uniq([v.s,wrongS(v),v.b])),ans,full,
+      why:`${whoSays(s)}，动词要加 s。${sRule(v)}。`};
+    const opts=[v.b,v.s];if(L>=3&&v.ing)opts.push(`${beOf(s)} ${v.ing}`);
+    return {skill,html:`${cap(s.en)} ${G}${o?' '+o:''}${te}.`,zh:sent({kind:'do',s,v,form:'pos',time:t}).zh,opts,ans,full,
+      why:is3s(s)?`${whoSays(s)}，是一个人或一个东西，动词要加 s：<b>${v.s}</b>。`:`${whoSays(s)}，不是 he / she / it，动词不加 s：<b>${v.b}</b>。${L>=3&&t?`“${t.en}”是经常做，不是正在做。`:''}`};
+  }
+  if(skill==='do'){
+    const t=pick(['neg','negv','q','q','ans']);
+    if(t==='negv'){
+      const s=randS({only:is3s}),v=pick(verbsFor(s)),o=vObj(v,s);
+      return {skill,html:`${cap(s.en)} doesn't ${G}${o?' '+o:''}.`,zh:sent({kind:'do',s,v,form:'neg'}).zh,opts:[v.b,v.s],ans:v.b,full:sent({kind:'do',s,v,form:'neg'}).en,
+        why:`doesn't 已经把 s 尾巴拿走了，后面的动词变回原样：<b>${v.b}</b>。`};
+    }
+    if(t==='neg'){
+      const s=randS(),v=pick(verbsFor(s)),o=vObj(v,s),a=dontOf(s);
+      return {skill,html:`${cap(s.en)} ${G} ${v.b}${o?' '+o:''}.`,zh:sent({kind:'do',s,v,form:'neg'}).zh,opts:shuffle(uniq(["don't","doesn't",beNot(s)])),ans:a,full:sent({kind:'do',s,v,form:'neg'}).en,
+        why:`这句有动词 ${v.b}，否定要用 do / does。${whoSays(s)}，用 <b>${a}</b>。`};
+    }
+    if(t==='q'){
+      /* 有时出有动词的问句，有时出 be 的问句，让孩子分辨 */
+      const s=qSubj();
+      if(Math.random()<.35){
+        const c=pick(compFor(s)),b=cap(beOf(s));
+        return {skill,html:`${G} ${s.en} ${c.en}?`,zh:beZh(s,c,'q'),opts:['Do','Does','Is','Are'],ans:b,full:sent({kind:'be',s,c,form:'q'}).en,
+          why:`这句没有动词（${c.zh}），用 be：${whoSays(s)}，所以是 <b>${b}</b>。`};
+      }
+      const v=pick(verbsFor(s)),o=vObj(v,s),a=cap(doOf(s));
+      return {skill,html:`${G} ${s.en} ${v.b}${o?' '+o:''}?`,zh:sent({kind:'do',s,v,form:'q'}).zh,opts:['Do','Does','Is','Are'],ans:a,full:sent({kind:'do',s,v,form:'q'}).en,
+        why:`这句有动词 ${v.b}，问句用 do / does 开头。${whoSays(s)}，用 <b>${a}</b>。`};
+    }
+    const s=qSubj(),v=pick(verbsFor(s)),yes=Math.random()<.6,ans=shortAns(s,doOf(s),yes);
+    const P=s.pr==='you'?PRON.I:PRON[s.pr],ds=[];
+    ds.push(shortAns(s,beOf(s),yes));
+    if(s.pr!=='you')ds.push(yes?`Yes, ${P.s} ${is3s(s)?'do':'does'}.`:`No, ${P.s} ${is3s(s)?"don't":"doesn't"}.`);
+    else ds.push(yes?'Yes, you do.':"No, you don't.");
+    if(P.o!==P.s&&s.pr!=='you')ds.push(yes?`Yes, ${P.o} ${doOf(s)}.`:`No, ${P.o} ${dontOf(s)}.`);
+    if(s.pr==='you')ds.push(yes?'Yes, I does.':"No, I doesn't.");
+    return {skill,col:1,html:`${sent({kind:'do',s,v,form:'q'}).en}<br><small>${yes?'✔ 是的':'✘ 不是'}，怎么回答？</small>`,zh:sent({kind:'do',s,v,form:'q'}).zh,opts:shuffle(fill(ds,ans)).slice(0,4),ans,full:ans,
+      why:`用 ${cap(doOf(s))} 问，就用 ${doOf(s)} 回答；${s.pr==='you'?'问 you，用 <b>I</b> 回答':`主语换成代词 <b>${P.s}</b>`}。所以是 <b>${ans}</b>。`};
+  }
+  if(skill==='ing'){
+    const t=pick(['form','form','time','spell']);
+    const s=randS({animalP:.25}),v=pick(verbsFor(s).filter(x=>x.ing)),o=vObj(v,s),b=beOf(s),right=`${b} ${v.ing}`;
+    const simple=is3s(s)?v.s:v.b;
+    if(t==='time'){
+      const now=Math.random()<.5,tw=now?'now':pick(TIMES).en;
+      return {skill,html:`${cap(s.en)} ${G}${o?' '+o:''} ${tw}.`,zh:'',opts:[simple,right],ans:now?right:simple,full:`${cap(s.en)} ${now?right:simple}${o?' '+o:''} ${tw}.`,
+        why:now?`有 <b>now</b>（现在），是正在做：${b} + ${v.ing}。`:`“${tw}”是经常做，不是正在做：${is3s(s)?'he / she / it 动词加 s：':''}<b>${simple}</b>。`};
+    }
+    if(t==='spell'&&ingTricky(v)){
+      return {skill,html:`${cap(s.en)} ${b} ${G}${o?' '+o:''} now. <small>(${v.b})</small>`,zh:sent({kind:'ing',s,v,form:'pos'}).zh,opts:shuffle(uniq([v.ing,wrongIng(v),simple])),ans:v.ing,full:sent({kind:'ing',s,v,form:'pos'}).en,
+        why:`${b} 后面用 -ing。${ingRule(v)}。`};
+    }
+    const wb=b==='is'?'are':'is';
+    const opts=shuffle(uniq([right,simple,`${b} ${simple}`,v.ing,`${wb} ${v.ing}`])).slice(0,4);
+    if(!opts.includes(right))opts[0]=right;
+    const st=sent({kind:'ing',s,v,form:'pos',look:true});
+    return {skill,html:`Look! ${cap(s.en)} ${G}${o?' '+o:''}.`,zh:st.zh,opts:shuffle(opts),ans:right,full:st.en,
+      why:`Look! 说明是<b>正在做</b>：be + 动词ing。${whoSays(s)}，用 ${b}，所以是 <b>${right}</b>。`};
+  }
+  if(skill==='pron'){
+    const t=pick(['obj','pos','subj']);
+    if(t==='obj'){
+      const s=randS({animals:false});let x;
+      do{x=pick(['I','he','she','we','they']);}while(x===s.pr||(x==='I'&&s.pr==='we')||(x==='we'&&s.pr==='I'));
+      const P=PRON[x],ov=pick(OV),vv=is3s(s)?ov.s:ov.b;
+      return {skill,html:`${cap(s.en)} ${vv} ${G}.`,zh:`${s.zh}${ov.zh.replace('{x}',P.zh)}。`,opts:shuffle(uniq([P.s,P.o,P.p])),ans:P.o,full:`${cap(s.en)} ${vv} ${P.o}.`,
+        why:`${P.zh}放在动词 ${ov.b} 后面，要用<b>宾格</b> <b>${P.o}</b>（不是主格 ${P.s}）。${is3s(s)?`另外，${s.en} 后面动词加了 s：${ov.s}。`:''}`};
+    }
+    if(t==='pos'){
+      const x=pick(Object.keys(PRON)),P=PRON[x],th=pick(THINGS);
+      const extra={she:"she's",it:"it's",you:"you're"}[x];
+      return {skill,html:`This is ${G} ${th.en}.`,zh:`这是${P.zh}的${th.zh}。`,opts:shuffle(uniq([P.s,P.o,P.p,...(extra?[extra]:[])])),ans:P.p,full:`This is ${P.p} ${th.en}.`,
+        why:`“${P.zh}的”后面跟着东西（${th.en}），用<b>物主代词</b> <b>${P.p}</b>。`};
+    }
+    const x=pick(['I','he','she','we','they']),P=PRON[x],ps={en:P.s,zh:P.zh,pr:x};
+    if(Math.random()<.5||S.level<2){
+      const c=pick(compFor(ps)),b=beOf(ps),wb=b==='am'?'is':b==='is'?'are':'is';
+      const ans=`${cap(P.s)} ${b}`;
+      return {skill,html:`${G} ${c.en}.`,zh:beZh(ps,c,'pos'),opts:shuffle(uniq([ans,`${cap(P.o)} ${b}`,`${cap(P.s)} ${wb}`,`${cap(P.p)} ${b}`])),ans,full:`${ans} ${c.en}.`,
+        why:`放在最前面的用<b>主格</b> ${P.s}，${beWhy(b)}：<b>${ans}</b>。`};
+    }
+    const v=pick(VERBS.filter(x=>!x.nt)),o=vObj(v,ps),vf=is3s(ps)?v.s:v.b,wf=is3s(ps)?v.b:v.s,ans=`${cap(P.s)} ${vf}`;
+    return {skill,html:`${G}${o?' '+o:''} every day.`,zh:`${P.zh}每天${v.zh}。`,opts:shuffle(uniq([ans,`${cap(P.o)} ${vf}`,`${cap(P.s)} ${wf}`])),ans,full:`${ans}${o?' '+o:''} every day.`,
+      why:`放在最前面的用<b>主格</b> ${P.s}；${is3s(ps)?'he / she 后面动词加 s':'动词不加 s'}：<b>${ans}</b>。`};
+  }
+}
+
+/* ---------- 选一选：玩法 ---------- */
+let QZ=null;
+function pickSkill(){
+  const ks=skillsFor(S.level);
+  const ws=ks.map(k=>{const s=S.skills[k]||{r:0,w:0},n=s.r+s.w;let w=1;if(SKILL_LV[k]===S.level)w*=1.6;if(n)w*=1+2*(s.w/n);else w*=1.3;return w;});
+  let t=Math.random()*ws.reduce((a,b)=>a+b,0);
+  for(let i=0;i<ks.length;i++){t-=ws[i];if(t<=0)return ks[i];}
+  return ks[0];
+}
+function setupQuiz(focus){
+  QZ={focus:focus||null,n:0,total:focus?6:10,score:0,wrong:[],q:null,last:''};
+  nextQuiz();
+}
+function nextQuiz(){
+  if(QZ.n>=QZ.total){endQuiz();return;}
+  let q;for(let k=0;k<20;k++){q=qMake(QZ.focus||pickSkill());if(q.full!==QZ.last)break;}
+  QZ.last=q.full;QZ.q=q;q.done=false;
+  $('#quizBody').innerHTML=`${dotsHTML(QZ.n,QZ.total)}
+   <span class="tag">${QZ.focus?'📖 练一练：':''}${SKILLS[q.skill]}</span>
+   <div class="qbox"><div class="qsent en" id="qSent">${q.html}</div>${q.zh?`<div class="qzh">${q.zh}</div>`:''}</div>
+   <div class="opts en${q.col?' col':''}" id="qOpts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+   <div id="qExp"></div><div id="qNext"></div>`;
+  $$('#qOpts .opt').forEach(b=>b.addEventListener('click',()=>quizAnswer(+b.dataset.i)));
+}
+function quizAnswer(i){
+  const q=QZ.q;if(q.done)return;q.done=true;
+  const pickd=q.opts[i],ok=pickd===q.ans;
+  recordSkill(q.skill,ok);
+  $$('#qOpts .opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.ans)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
+  const g=$('#qSent .gap');if(g){g.textContent=q.ans;g.classList.add('ok');}
+  if(ok){QZ.score++;addStars(1);sfx.yay();}else{sfx.soft();bump($('#qOpts'),'shake');QZ.wrong.push(q);}
+  $('#qExp').innerHTML=`<div class="explain ${ok?'good':'bad'}">${ok?'🎉 对啦！':'差一点～'} ${q.why}<div class="ex" style="margin-top:8px"><div class="s en">${esc(q.full)}</div>${sayBtn(q.full)}</div></div>`;
+  if(S.sound)setTimeout(()=>speak(q.full),ok?500:300);
+  $('#qNext').innerHTML=`<div class="row"><button class="btn big green" id="qGo">${QZ.n+1>=QZ.total?'看看成绩 ➜':'下一题 ➜'}</button></div>`;
+  $('#qGo').addEventListener('click',()=>{QZ.n++;nextQuiz();window.scrollTo(0,0);});
+}
+function reviewHTML(list){
+  return list.length?`<p style="margin:10px 0 0">这几句再读一读：</p><div class="review en">${list.map(q=>`<div class="ex"><div class="s">${esc(q.full)}</div>${sayBtn(q.full)}</div>`).join('')}</div>`:'';
+}
+function endQuiz(){
+  const all=QZ.score===QZ.total;if(all){addStars(2);confetti();}
+  $('#quizBody').innerHTML=`<div class="endcard"><h3>${all?'🏆 全对！太厉害了':'🎯 这一轮完成啦！'}</h3><p style="margin:0">答对 <b>${QZ.score}</b> / ${QZ.total} 题</p>
+   ${reviewHTML(QZ.wrong)}
+   <div class="row"><button class="btn big green" id="qAgain">🎯 再来一轮</button><button class="btn ghost" id="qLearn">📖 回去看课</button></div></div>`;
+  const f=QZ.focus;
+  $('#qAgain').addEventListener('click',()=>{setupQuiz(f);window.scrollTo(0,0);});
+  $('#qLearn').addEventListener('click',()=>show('learn',f?LESSONS.find(l=>l.skill===f).id:0));
+}
+/* ==========================================================
+   🧩 排一排：把词块排成句子
+   ========================================================== */
+const otherBe=b=>b==='am'?'is':b==='is'?'are':'is';
+const otherNot=n=>n==="isn't"?"aren't":"isn't";
+let BD=null;
+function genBuild(){
+  const L=S.level;
+  const kind=pick(L===1?['be']:L===2?['be','do','do']:['be','do','ing','ing','pron']);
+  let form=pick(['pos','neg','q']);
+  let st,skill,dis=[],rule='';
+  if(kind==='be'){
+    const s=form==='q'?qSubj():randS(),c=pick(compFor(s)),b=beOf(s);
+    st=sent({kind:'be',s,c,form});skill=form==='pos'?'be':'beq';
+    dis.push(form==='neg'?(b==='am'?"isn't":otherNot(beNot(s))):otherBe(b));
+    if(L>=2)dis.push(form==='neg'?dontOf(s):doOf(s));
+    rule=form==='q'?'问句：be（am / is / are）放在最前面。':form==='neg'?'否定句：not 跟在 be 后面。':'主语在前，be 在中间。';
+  }else if(kind==='do'){
+    const s=form==='q'?qSubj():randS(),v=pick(verbsFor(s));
+    const time=form==='pos'&&!v.nt&&Math.random()<.6?pick(TIMES):null;
+    st=sent({kind:'do',s,v,form,time});skill=form==='pos'?'v3':'do';
+    if(form==='pos')dis.push(is3s(s)?v.b:v.s);
+    else{dis.push(is3s(s)?(form==='q'?'do':"don't"):(form==='q'?'does':"doesn't"));if(is3s(s))dis.push(v.s);}
+    rule=form==='q'?'有动词的问句：do / does 放在最前面，动词用原样。':form==='neg'?"否定句：don't / doesn't 放在动词前面。":'主语在前，动词跟在后面，时间放最后。';
+  }else if(kind==='ing'){
+    if(form==='neg'&&Math.random()<.5)form='pos';
+    const s=form==='q'?qSubj():randS({animalP:.25}),v=pick(verbsFor(s).filter(x=>x.ing));
+    st=sent({kind:'ing',s,v,form,look:form==='pos'&&Math.random()<.5});skill='ing';
+    dis.push(is3s(s)?v.s:v.b);if(L>=3&&form!=='neg')dis.push(otherBe(beOf(s)));
+    rule=form==='q'?'问句：be 放最前面，后面是“谁 + 动词ing”。':'正在做：be + 动词ing，两个都不能少。';
+  }else{
+    const s=randS({animals:false});let x;
+    do{x=pick(['I','he','she','we','they']);}while(x===s.pr||(x==='I'&&s.pr==='we')||(x==='we'&&s.pr==='I'));
+    const P=PRON[x],ov=pick(OV),vv=is3s(s)?ov.s:ov.b,time=Math.random()<.5?pick(TIMES):null;
+    const words=[s.en,...vv.split(' '),P.o,time?time.en:''].filter(Boolean);
+    st={words,en:fmt(words,false),zh:`${s.zh}${time?time.zh:''}${ov.zh.replace('{x}',P.zh)}。`};
+    skill='pron';dis.push(P.s);if(L>=3)dis.push(is3s(s)?ov.b.split(' ')[0]:ov.s.split(' ')[0]);
+    rule=`${P.zh}放在动词后面，用宾格 ${P.o}。`;form='pos';
+  }
+  /* 时间词放最前面也对 */
+  const w=st.words,variants=[w.join(' ')];
+  const tl=w[w.length-1];
+  if(form==='pos'&&(TIMES.some(t=>t.en===tl)||tl==='now'))variants.push([tl,...w.slice(0,-1)].join(' '));
+  dis=uniq(dis).filter(d=>d&&!w.includes(d)).slice(0,L===1?0:L===2?1:2);
+  const tiles=shuffle([...w,...dis].map((t,i)=>({id:i,t})));
+  return {skill,st,variants,tiles,placed:[],tries:0,hints:0,done:false,rule};
+}
+function setupBuild(){BD={n:0,total:8,score:0,wrong:[]};nextBuild();}
+function nextBuild(){
+  if(BD.n>=BD.total){endBuild();return;}
+  let q;for(let k=0;k<20;k++){q=genBuild();if(!BD.q||q.st.en!==BD.q.st.en)break;}
+  BD.q=q;
+  $('#buildBody').innerHTML=`${dotsHTML(BD.n,BD.total)}
+   <span class="tag">${SKILLS[q.skill]}</span>
+   <div class="qbox"><div class="prompt" style="margin:0">把单词排成一句话：</div><div style="font-size:26px;font-weight:900">${q.st.zh}</div>
+     ${q.tiles.length>q.st.words.length?'<small>⚠️ 有多出来的词，不是每个都要用</small>':''}
+     <div class="slots en" id="bSlots"></div><div class="pool en" id="bPool"></div>
+     <div class="row"><button class="btn ghost" id="bClear">↺ 重来</button><button class="btn ghost" id="bHint">💡 提示</button><button class="btn green" id="bCheck">✔ 检查</button></div>
+   </div>
+   <div id="bExp"></div><div id="bNext"></div>`;
+  $('#bClear').addEventListener('click',()=>{if(q.done)return;q.placed=[];paintBuild();});
+  $('#bHint').addEventListener('click',buildHint);
+  $('#bCheck').addEventListener('click',buildCheck);
+  paintBuild();
+}
+function paintBuild(){
+  const q=BD.q;
+  $('#bSlots').innerHTML=q.placed.map(id=>`<button class="tile" data-id="${id}">${esc(q.tiles.find(t=>t.id===id).t)}</button>`).join('')||'<small style="align-self:center">点下面的词，放到这里</small>';
+  $('#bPool').innerHTML=q.tiles.map(t=>`<button class="tile${q.placed.includes(t.id)?' used':''}" data-id="${t.id}">${esc(t.t)}</button>`).join('');
+  $$('#bSlots .tile').forEach(b=>b.addEventListener('click',()=>{if(q.done)return;q.placed=q.placed.filter(x=>x!==+b.dataset.id);sfx.tap();paintBuild();}));
+  $$('#bPool .tile').forEach(b=>b.addEventListener('click',()=>{if(q.done||q.placed.includes(+b.dataset.id))return;q.placed.push(+b.dataset.id);sfx.tap();paintBuild();}));
+}
+const placedText=q=>q.placed.map(id=>q.tiles.find(t=>t.id===id).t);
+function buildHint(){
+  const q=BD.q;if(q.done)return;q.hints++;
+  const cur=placedText(q),target=q.st.words;
+  let k=0;while(k<cur.length&&cur[k]===target[k])k++;
+  q.placed=q.placed.slice(0,k);
+  if(k<target.length){const used=new Set(q.placed);const t=q.tiles.find(x=>x.t===target[k]&&!used.has(x.id));if(t)q.placed.push(t.id);}
+  toast('💡 '+q.rule,3000);paintBuild();
+}
+function buildCheck(){
+  const q=BD.q;if(q.done)return;
+  const txt=placedText(q).join(' ');
+  if(!txt){toast('先点词，放到上面的格子里～');return;}
+  if(q.variants.includes(txt)){
+    q.done=true;const first=q.tries===0&&q.hints===0;
+    recordSkill(q.skill,q.tries===0);
+    if(first){BD.score++;addStars(1);}
+    sfx.yay();$('#bSlots').classList.add('ok');
+    $('#bExp').innerHTML=`<div class="explain good">${first?'🎉 一次就排对！':'👍 排对啦！'}<div class="ex" style="margin-top:8px"><div class="s en">${esc(q.st.en)}</div>${sayBtn(q.st.en)}</div></div>`;
+    if(S.sound)setTimeout(()=>speak(q.st.en),400);
+    buildNext();
+  }else{
+    q.tries++;sfx.soft();const sl=$('#bSlots');sl.classList.add('bad');bump(sl,'shake');setTimeout(()=>sl.classList.remove('bad'),600);
+    if(q.tries>=3){
+      q.done=true;recordSkill(q.skill,false);BD.wrong.push({full:q.st.en});
+      $('#bExp').innerHTML=`<div class="explain bad">正确的句子是：<div class="ex" style="margin-top:8px"><div class="s en">${esc(q.st.en)}</div>${sayBtn(q.st.en)}</div><small>${q.rule}</small></div>`;
+      buildNext();
+    }else toast(q.tries===1?'顺序不太对，再想想～ '+q.rule:'点 💡 提示，帮你放一个词',3000);
+  }
+}
+function buildNext(){
+  $('#bNext').innerHTML=`<div class="row"><button class="btn big green" id="bGo">${BD.n+1>=BD.total?'看看成绩 ➜':'下一题 ➜'}</button></div>`;
+  $('#bGo').addEventListener('click',()=>{BD.n++;nextBuild();window.scrollTo(0,0);});
+}
+function endBuild(){
+  const all=BD.score===BD.total;if(all){addStars(2);confetti();}
+  $('#buildBody').innerHTML=`<div class="endcard"><h3>${all?'🧩 每句都一次排对！':'🧩 这一轮完成啦！'}</h3><p style="margin:0">一次就排对 <b>${BD.score}</b> / ${BD.total} 句</p>
+   ${reviewHTML(BD.wrong)}<div class="row"><button class="btn big green" id="bAgain">🧩 再来一轮</button></div></div>`;
+  $('#bAgain').addEventListener('click',()=>{setupBuild();window.scrollTo(0,0);});
+}
+
+/* ==========================================================
+   🔄 变变变：变否定、变问句、换主语、变成正在做
+   ========================================================== */
+const PL_SUBJ=SUBJ.filter(s=>['I','you','we','they'].includes(s.pr));
+const S3_SUBJ=SUBJ.filter(s=>is3s(s));
+const W=(arr,q)=>fmt(arr.filter(Boolean).join(' ').split(' ').filter(Boolean),q);
+function swapPair(){
+  let a=pick(PL_SUBJ),b=pick(S3_SUBJ);
+  if(Math.random()<.5)[a,b]=[b,a];
+  return [a,b];
+}
+function cMake(type){
+  const L=S.level;
+  if(type==='be-neg'){
+    const s=randS(),c=pick(compFor(s)),b=beOf(s),S_=s.en;
+    const ans=sent({kind:'be',s,c,form:'neg'}).en;
+    const ds=[W([S_,'not',b,c.en]),W([S_,b==='am'?"isn't":otherNot(beNot(s)),c.en]),W([S_,b,c.en,'not'])];
+    if(L>=2)ds.push(W([S_,dontOf(s),c.en]));
+    return {skill:'beq',instr:'变成否定句',src:sent({kind:'be',s,c,form:'pos'}).en,ans,ds,why:`be 的否定：在 ${b} 后面加 not（${beNot(s)}）。${L>=2?'这句没有动词，不能用 don\'t / doesn\'t。':''}`};
+  }
+  if(type==='be-q'){
+    const s=qSubj(),c=pick(compFor(s)),b=beOf(s);
+    const ans=sent({kind:'be',s,c,form:'q'}).en;
+    const ds=[W([s.en,b,c.en],true),W([otherBe(b),s.en,c.en],true),W([b,s.en,b,c.en],true)];
+    if(L>=2)ds.push(W([doOf(s),s.en,c.en],true));
+    return {skill:'beq',instr:'变成一般疑问句',src:sent({kind:'be',s,c,form:'pos'}).en,ans,ds,why:`把 ${b} 搬到最前面，句号变问号。${L>=2?'没有动词，不用 do / does。':''}`};
+  }
+  if(type==='be-subj'){
+    let a,b,cs=[];
+    for(let k=0;k<30&&!cs.length;k++){[a,b]=swapPair();cs=compFor(a).filter(c=>compFor(b).includes(c));}
+    const c=pick(cs),B=b.en,bb=beOf(b);
+    const ans=sent({kind:'be',s:b,c,form:'pos'}).en;
+    const ds=[W([B,beOf(a),c.en]),W([B,otherBe(bb),c.en])];
+    if(!b.noun&&PRON[b.pr].o!==PRON[b.pr].s)ds.push(W([PRON[b.pr].o,bb,c.en]));
+    if(bb!=='am')ds.push(W([B,'am',c.en]));
+    return {skill:'be',instr:`把 <b>${a.en}</b> 换成 <b>${b.en}</b>`,src:sent({kind:'be',s:a,c,form:'pos'}).en,ans,ds,why:`${whoSays(b)}，${beWhy(bb)}，be 要跟着变成 <b>${bb}</b>。`};
+  }
+  if(type==='do-neg'){
+    const s=randS(),v=pick(verbsFor(s)),o=vObj(v,s),vf=is3s(s)?v.s:v.b;
+    const ans=sent({kind:'do',s,v,form:'neg'}).en;
+    const ds=[W([s.en,is3s(s)?"don't":"doesn't",v.b,o]),W([s.en,beNot(s),vf,o]),W([s.en,'not',vf,o])];
+    if(is3s(s))ds.unshift(W([s.en,"doesn't",v.s,o]));
+    return {skill:'do',instr:'变成否定句',src:sent({kind:'do',s,v,form:'pos'}).en,ans,ds,
+      why:`有动词 ${v.b}，否定用 ${dontOf(s)}。${is3s(s)?`doesn't 后面动词变回原样：${v.s} → ${v.b}。`:''}`};
+  }
+  if(type==='do-q'){
+    const s=qSubj(),v=pick(verbsFor(s)),o=vObj(v,s),vf=is3s(s)?v.s:v.b;
+    const ans=sent({kind:'do',s,v,form:'q'}).en;
+    const ds=[W([beOf(s),s.en,vf,o],true),W([is3s(s)?'do':'does',s.en,v.b,o],true),W([s.en,vf,o],true)];
+    if(is3s(s))ds.unshift(W(['does',s.en,v.s,o],true));
+    return {skill:'do',instr:'变成一般疑问句',src:sent({kind:'do',s,v,form:'pos'}).en,ans,ds,
+      why:`有动词 ${v.b}，问句用 ${cap(doOf(s))} 开头${is3s(s)?`，${v.s} 变回 ${v.b}`:''}，不能用 ${cap(beOf(s))}。`};
+  }
+  if(type==='do-subj'){
+    const [a,b]=swapPair(),v=pick(VERBS.filter(x=>!x.nt)),t=pick(TIMES),B=b.en,vf=is3s(b)?v.s:v.b,vo=is3s(b)?v.b:v.s;
+    const ans=sent({kind:'do',s:b,v,form:'pos',time:t}).en,o=vObj(v,b),P=PRON[b.pr];
+    const ds=[W([B,vo,o,t.en]),W([B,beOf(b),vf,o,t.en])];
+    if(!b.noun&&P.o!==P.s)ds.push(W([P.o,vf,o,t.en]));
+    if(v.o.includes('{pos}')&&P.s!==P.p)ds.push(W([B,vf,v.o.replace('{pos}',P.s),t.en]));
+    return {skill:'v3',instr:`把 <b>${a.en}</b> 换成 <b>${b.en}</b>`,src:sent({kind:'do',s:a,v,form:'pos',time:t}).en,ans,ds,
+      why:is3s(b)?`${whoSays(b)}，动词要加 s：${v.b} → <b>${v.s}</b>。${v.o.includes('{pos}')?`“谁的脸 / 牙”也要变：<b>${P.p}</b>。`:''}`:`${whoSays(b)}，动词不加 s：<b>${v.b}</b>。${v.o.includes('{pos}')?`“谁的”也要变：<b>${P.p}</b>。`:''}`};
+  }
+  const s=type==='to-ing'?randS({animalP:.25}):qSubj(),v=pick(verbsFor(s).filter(x=>x.ing)),o=vObj(v,s),b=beOf(s),vf=is3s(s)?v.s:v.b;
+  if(type==='to-ing'){
+    const ans=W([s.en,b,v.ing,o,'now']);
+    const ds=[W([s.en,v.ing,o,'now']),W([s.en,b,vf,o,'now']),W([s.en,otherBe(b),v.ing,o,'now'])];
+    if(ingTricky(v))ds.push(W([s.en,b,wrongIng(v),o,'now']));
+    return {skill:'ing',instr:'加上 now，改成“正在做”',src:W([s.en,vf,o,'every day']),ans,ds,why:`正在做 = be + 动词ing：${b} ${v.ing}。${ingRule(v)}。`};
+  }
+  if(type==='ing-q'){
+    const ans=W([b,s.en,v.ing,o,'now'],true);
+    const ds=[W([doOf(s),s.en,v.ing,o,'now'],true),W([s.en,b,v.ing,o,'now'],true),W([b,s.en,vf,o,'now'],true)];
+    return {skill:'ing',instr:'变成一般疑问句',src:W([s.en,b,v.ing,o,'now']),ans,ds,why:`正在做的句子里有 be（${b}），问句就把 ${b} 搬到最前面，${v.ing} 不变。`};
+  }
+  const ans=W([s.en,beNot(s),v.ing,o,'now']);
+  const ds=[W([s.en,dontOf(s),v.ing,o,'now']),W([s.en,beNot(s),vf,o,'now']),W([s.en,'not',v.ing,o,'now'])];
+  return {skill:'ing',instr:'变成否定句',src:W([s.en,b,v.ing,o,'now']),ans,ds,why:`正在做的否定：在 be 后面加 not（${beNot(s)}），${v.ing} 不变。`};
+}
+const CTYPES={1:['be-neg','be-q','be-subj'],2:['do-neg','do-q','do-subj'],3:['to-ing','ing-q','ing-neg']};
+let CH=null;
+function setupChange(){CH={n:0,total:8,score:0,wrong:[]};nextChange();}
+function nextChange(){
+  if(CH.n>=CH.total){endChange();return;}
+  const L=S.level,pool=[];
+  for(let l=1;l<=L;l++)CTYPES[l].forEach(t=>{pool.push(t);if(l===L&&L>1)pool.push(t);});
+  let q;for(let k=0;k<20;k++){q=cMake(pick(pool));if(!CH.q||q.src!==CH.q.src)break;}
+  q.opts=shuffle(uniq([q.ans,...shuffle(uniq(q.ds).filter(d=>d!==q.ans)).slice(0,3)]));
+  CH.q=q;q.done=false;
+  $('#changeBody').innerHTML=`${dotsHTML(CH.n,CH.total)}
+   <span class="tag">${SKILLS[q.skill]}</span>
+   <div class="qbox"><div class="instr">${q.instr}</div><div class="ex" style="max-width:560px;margin:4px auto 0"><div class="s en qsent" style="font-size:26px">${esc(q.src)}</div>${sayBtn(q.src)}</div></div>
+   <div class="prompt" style="margin-top:14px">变好以后是哪一句？</div>
+   <div class="opts col en" id="cOpts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div>
+   <div id="cExp"></div><div id="cNext"></div>`;
+  $$('#cOpts .opt').forEach(b=>b.addEventListener('click',()=>changeAnswer(+b.dataset.i)));
+}
+function changeAnswer(i){
+  const q=CH.q;if(q.done)return;q.done=true;
+  const ok=q.opts[i]===q.ans;recordSkill(q.skill,ok);
+  $$('#cOpts .opt').forEach((b,j)=>{b.disabled=true;if(q.opts[j]===q.ans)b.classList.add('right');else if(j===i)b.classList.add('wrong');});
+  if(ok){CH.score++;addStars(1);sfx.yay();}else{sfx.soft();bump($('#cOpts'),'shake');CH.wrong.push({full:q.ans});}
+  $('#cExp').innerHTML=`<div class="explain ${ok?'good':'bad'}">${ok?'🎉 对啦！':'差一点～'} ${q.why}<div class="ex" style="margin-top:8px"><div class="s en">${esc(q.ans)}</div>${sayBtn(q.ans)}</div></div>`;
+  if(S.sound)setTimeout(()=>speak(q.ans),400);
+  $('#cNext').innerHTML=`<div class="row"><button class="btn big green" id="cGo">${CH.n+1>=CH.total?'看看成绩 ➜':'下一题 ➜'}</button></div>`;
+  $('#cGo').addEventListener('click',()=>{CH.n++;nextChange();window.scrollTo(0,0);});
+}
+function endChange(){
+  const all=CH.score===CH.total;if(all){addStars(2);confetti();}
+  $('#changeBody').innerHTML=`<div class="endcard"><h3>${all?'🔄 全对！变形大师':'🔄 这一轮完成啦！'}</h3><p style="margin:0">答对 <b>${CH.score}</b> / ${CH.total} 题</p>
+   ${reviewHTML(CH.wrong)}<div class="row"><button class="btn big green" id="chAgain">🔄 再来一轮</button></div></div>`;
+  $('#chAgain').addEventListener('click',()=>{setupChange();window.scrollTo(0,0);});
+}
+
+/* ---------- 键盘（大人在电脑上用）：1～5 选答案，回车下一题 ---------- */
+document.addEventListener('keydown',e=>{
+  if($('.overlay'))return;
+  const go=$('#qGo')||$('#bGo')||$('#cGo');
+  if(e.key==='Enter'&&go&&go.closest('.screen.on')){go.click();return;}
+  if(/^[1-5]$/.test(e.key)){
+    const list=cur==='quiz'?$$('#qOpts .opt'):cur==='change'?$$('#cOpts .opt'):[];
+    const b=list[+e.key-1];if(b&&!b.disabled)b.click();
+  }
+});
+
+/* ---------- 启动 ---------- */
+$('#backBtn').addEventListener('click',()=>show('home'));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+$('#soundBtn').addEventListener('click',()=>{S.sound=!S.sound;save();updateBar();if(S.sound)sfx.tap();});
+updateBar();
+show('home');
+/* 脚本能跑起来，就把“没运行”的提示去掉；苹果手机上让按钮的按下效果生效 */
+(function(){var n=document.getElementById('nojs');if(n&&n.parentNode)n.parentNode.removeChild(n);})();
+try{document.addEventListener('touchstart',function(){},{passive:true});}catch(e){}
+})();
+</script>
+</body>
+</html>
