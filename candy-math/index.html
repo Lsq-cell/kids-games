@@ -210,6 +210,49 @@ details.tips li{margin:6px 0}
 .bounce{animation:bounce .5s}
 @keyframes bounce{40%{transform:translateY(-12px) scale(1.1)}}
 
+/* 恐龙过河 */
+.river{position:relative;max-width:720px;margin:0 auto 14px;height:100px;border-radius:22px;background:linear-gradient(#bfe9ff,#6fbff5);box-shadow:var(--shadow);overflow:hidden}
+.river .bank{position:absolute;top:0;bottom:0;width:46px;background:#9ad27a;display:flex;align-items:center;justify-content:center;font-size:26px}
+.river .bank.l{left:0;border-radius:0 30px 30px 0}
+.river .bank.r{right:0;border-radius:30px 0 0 30px}
+.stones{position:absolute;left:46px;right:46px;top:66px;display:flex;justify-content:space-around}
+.stone{display:block;width:24px;height:12px;border-radius:50%;background:#9a9a9a;box-shadow:0 3px 0 #6b6b6b}
+.stone.done{background:#b8e07a;box-shadow:0 3px 0 #7cb342}
+.rdino{position:absolute;top:26px;left:23px;font-size:38px;line-height:1;transform:translateX(-50%);transition:left .55s cubic-bezier(.3,1.4,.5,1)}
+.rdino.hop{animation:hop2 .55s}
+@keyframes hop2{40%{transform:translate(-50%,-22px)}}
+.splash{position:absolute;top:50px;font-size:24px;transform:translateX(-50%);pointer-events:none;animation:floatUp .9s forwards}
+.qcard{max-width:720px;margin:0 auto;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:16px 14px;text-align:center}
+.qexpr{font-size:38px;font-weight:900;line-height:1.35}
+.choice.wrong{background:#ffe3e3;color:#e05555}
+#rCh{max-width:340px;margin-left:auto;margin-right:auto}
+/* 符号蛋 */
+.eggline{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;font-size:40px;font-weight:900;background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:18px 12px;max-width:720px;margin:0 auto}
+.eggline .tp,.eggline .eqs{color:#b7aecb}
+.eggline .tgt{color:var(--green)}
+.eggslot{width:54px;height:66px;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:#fff3d6;border:3px dashed #e0b860;font-size:32px;font-weight:900;color:var(--purple);display:inline-flex;align-items:center;justify-content:center}
+.eggslot.set{background:#efe8ff;border-style:solid;border-color:var(--purple)}
+.eggslot.hinted{background:#e5f8ee;border-color:var(--green);color:var(--green)}
+.eggslot.active{border-style:solid;border-color:var(--orange);box-shadow:0 0 0 5px rgba(255,159,46,.25);animation:wob .8s ease-in-out infinite}
+@keyframes wob{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+/* 恐龙贴纸馆 */
+.dino{width:100%;height:auto;display:block}
+.shophead{text-align:center;margin:0 0 14px;font-size:19px}
+.shopgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;max-width:900px;margin:0 auto}
+.dcard{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:10px 10px 12px;text-align:center}
+.dcard.own{cursor:pointer}
+.dcard .pic{background:#f3fbf1;border-radius:16px;padding:6px}
+.dcard .pic.sil .dino{filter:brightness(0);opacity:.2}
+.dcard .nm{font-weight:900;font-size:19px;margin-top:6px}
+.dcard .pr{font-size:15px;color:var(--muted);font-weight:800;margin-top:4px}
+.dcard .btn{font-size:17px;padding:7px 14px;margin-top:6px}
+.hatch{height:190px;display:flex;align-items:center;justify-content:center}
+.hatch .egg{font-size:110px;line-height:1;animation:wob .3s ease-in-out infinite}
+.hatch .dino{width:250px;max-width:85%;animation:popIn .5s}
+.unlock .dino{width:120px;margin:0 auto}
+@media(max-width:600px){.shopgrid{grid-template-columns:repeat(2,1fr);gap:10px}.dcard .nm{font-size:17px}.qexpr{font-size:30px}.eggline{font-size:30px;gap:6px 5px;padding:14px 6px}.eggslot{width:42px;height:54px;font-size:26px}#eggOps{gap:12px}#eggOps .opkey{width:68px;height:68px;font-size:38px}.choice{min-width:80px;font-size:28px;padding:8px 14px}}
+@media(max-width:360px){.qexpr{font-size:26px}.eggline{font-size:28px}.eggslot{width:42px;height:54px}}
+
 /* 手机适配 */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .topbar{position:-webkit-sticky;position:sticky;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
@@ -228,7 +271,7 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   <button class="iconbtn" id="backBtn" aria-label="返回">⬅️</button>
   <div class="title" id="title">🍬 糖果数学岛</div>
   <button class="pill" id="starPill" aria-label="星星">⭐ <span id="starCount">0</span></button>
-  <button class="iconbtn" id="bookBtn" aria-label="贴纸本">📒</button>
+  <button class="iconbtn" id="bookBtn" aria-label="恐龙贴纸馆">🦖</button>
   <button class="iconbtn" id="soundBtn" aria-label="声音开关">🔊</button>
 </header>
 
@@ -241,16 +284,20 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
       <button class="mode" data-go="candy" style="--c:var(--orange)"><span class="tag">第 1 站</span><div class="em">🐼🍬</div><h2>分糖果</h2><p>把糖果<b>公平地</b>分给小动物</p><span class="sub" id="subCandy"></span></button>
       <button class="mode" data-go="family" style="--c:var(--pink)"><span class="tag">第 2 站</span><div class="em">🏠</div><h2>算式一家人</h2><p>一句口诀，能算四道题</p><span class="sub" id="subFamily"></span></button>
       <button class="mode" data-go="chal" style="--c:var(--blue)"><span class="tag">第 3 站</span><div class="em">⚡</div><h2>闯关挑战</h2><p>加减乘除组合题，一步一步算</p><span class="sub" id="subChal"></span></button>
-      <button class="mode" data-go="maker" style="--c:var(--purple)"><span class="tag">第 4 站</span><div class="em">🎓</div><h2>我是出题官</h2><p>出题考考机器人和爸爸妈妈</p><span class="sub" id="subMaker"></span></button>
+      <button class="mode" data-go="river" style="--c:var(--green)"><span class="tag">第 4 站</span><div class="em">🦖🌊</div><h2>恐龙过河</h2><p>算对一题，小恐龙就跳一块石头</p><span class="sub" id="subRiver"></span></button>
+      <button class="mode" data-go="eggs" style="--c:#e0a020"><span class="tag">第 5 站</span><div class="em">🥚❓</div><h2>符号蛋</h2><p>在蛋里填 + − × ÷，让等式成立</p><span class="sub" id="subEggs"></span></button>
+      <button class="mode" data-go="maker" style="--c:var(--purple)"><span class="tag">第 6 站</span><div class="em">🎓</div><h2>我是出题官</h2><p>出题考考机器人和爸爸妈妈</p><span class="sub" id="subMaker"></span></button>
     </div>
     <div class="progress" id="progress"></div>
     <a class="linkcard" href="../times-table/index.html">🔢 去「九九乘法表大冒险」：气球射击、翻牌配对、缺数侦探、比大小 →</a>
     <details class="tips">
       <summary>👨‍👩‍👧 给家长的小贴士（点开看）</summary>
       <ol>
-        <li><b>按顺序玩：分糖果 → 算式一家人 → 闯关挑战 → 出题官。</b>「分糖果」里先不提“除法”两个字，等孩子分完，游戏才揭晓：“你刚刚做的就是除法！”</li>
-        <li><b>难度在最上面选。</b>三个难度的乘法、除法都在 <b>10 以内</b>（乘号两边、除数、商都不超过 10），加减在 100 以内。「入门」是两步的组合题；「进阶」是两三步的题，还有带括号的题、有余数的除法和应用题；「挑战」是三四步的长组合题，括号里还有乘除。孩子连着几题都很轻松，就往上调一档。</li>
+        <li><b>按顺序玩：分糖果 → 算式一家人 → 闯关挑战 → 恐龙过河 → 符号蛋 → 出题官。</b>「分糖果」里先不提“除法”两个字，等孩子分完，游戏才揭晓：“你刚刚做的就是除法！”</li>
+        <li><b>难度在最上面选。</b>三个难度的乘法、除法都在 <b>10 以内</b>（乘号两边、除数、商都不超过 10），加减在 100 以内。「入门」是两三步的组合题，偶尔有余数；「进阶」是三步的题，带括号、有余数的除法和应用题；「挑战」是四五步的长题，有两组括号、括号里还套着括号。孩子连着几题都很轻松，就往上调一档。</li>
         <li>「闯关挑战」每一步都要孩子<b>先点“先算哪里”</b>，再填这一步的得数。点错顺序只会提醒规则，不扣分；算错了会给拆数的提示。</li>
+        <li>「恐龙过河」是选答案的快节奏玩法，错的选项里专门放了“从左往右一路算”的答案，孩子选错时会提醒先算括号和乘除。「符号蛋」反过来：给出得数，让孩子在蛋里填 + − × ÷，最锻炼运算顺序。</li>
+        <li><b>星星换恐龙贴纸：</b>每个玩法答对都能得星星，点右上角 🦖 进「恐龙贴纸馆」，自己挑想要的恐龙去换（星星会花掉）。一共 12 只，越大的恐龙越贵，可以和孩子约好“攒够了就换霸王龙”。</li>
         <li>孩子说“我不会除法”时，先别讲道理，换个说法：“那你帮小熊分分糖果？”先做到，再告诉孩子这叫什么。</li>
         <li>「出题官」里让孩子当老师、你当学生。偶尔<b>故意答错</b>，让孩子来抓你的错。检查别人的答案压力小，其实也是在算。</li>
         <li>出题时用了 ÷ 会多得一颗星。不用特意强调，让孩子自己发现“用除法更划算”。</li>
@@ -266,6 +313,12 @@ main{padding-bottom:calc(90px + env(safe-area-inset-bottom))}
   <section class="screen" id="family"><div id="familyBody"></div></section>
 
   <section class="screen" id="chal"><div id="chalBody"></div></section>
+
+  <section class="screen" id="river"><div id="riverBody"></div></section>
+
+  <section class="screen" id="eggs"><div id="eggBody"></div></section>
+
+  <section class="screen" id="shop"><div id="shopBody"></div></section>
 
   <section class="screen" id="maker">
     <div class="prompt">你是<b>出题官</b>！用 <b>+ − × ÷</b> 出一道题，去考考别人吧～<br><small>先点 <b>?</b> 格子，再点下面的数字或符号。不知道出什么？点「🎲 给我点灵感」</small></div>
@@ -299,22 +352,21 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 const ANIMALS=['🐼','🐰','🐻','🐱','🐶','🦊','🐯','🐨','🐷','🐸'];
 const TREATS=['🍬','🍓','🍪','🍩','🍒','🧁','🍭','🍑','🍇'];
-const STICKERS=['🦄','🐉','🦖','🚀','🌈','🍦','🎈','🐬','🦋','🍉','🎸','🧸','🐙','🦁','🍰','🛸','🎠','🌻','👑','🏆'];
 const PRAISE=['太棒啦！','分得真公平！','你是分东西小能手！','又会一道除法啦！','越来越厉害了！','一点都不难，对吧？'];
-const TITLES={home:'🍬 糖果数学岛',candy:'🍬 分糖果',family:'🏠 算式一家人',chal:'⚡ 闯关挑战',maker:'🎓 我是出题官'};
+const TITLES={home:'🍬 糖果数学岛',candy:'🍬 分糖果',family:'🏠 算式一家人',chal:'⚡ 闯关挑战',maker:'🎓 我是出题官',river:'🦖 恐龙过河',eggs:'🥚 符号蛋',shop:'🦖 恐龙贴纸馆'};
 /* 难度：1 入门 · 2 进阶 · 3 挑战
    所有难度的乘法、除法都在 10 以内（乘号两边、除数、商都不超过 10），加减在 100 以内；
    难度只靠步数、括号、余数来拉开 */
 const MD_MAX=10;
 const LV={
-  1:{name:'🌱 入门',desc:'10 以内的乘除法，两步的组合题',leaf:100,sum:100,ans:[2,40],ymax:30},
-  2:{name:'🌿 进阶',desc:'10 以内的乘除法，两三步的组合题、带括号、有余数的除法、应用题',leaf:100,sum:100,ans:[2,80],ymax:40},
-  3:{name:'🌳 挑战',desc:'10 以内的乘除法，三四步的长组合题、括号里还有乘除',leaf:100,sum:100,ans:[2,100],ymax:50}
+  1:{name:'🌱 入门',desc:'10 以内的乘除法，两三步的组合题，偶尔有余数',leaf:100,sum:100,ans:[2,60],ymax:30},
+  2:{name:'🌿 进阶',desc:'10 以内的乘除法，三步的题、带括号、有余数的除法、应用题',leaf:100,sum:100,ans:[2,90],ymax:40},
+  3:{name:'🌳 挑战',desc:'10 以内的乘除法，四五步的长题、两组括号、括号套括号',leaf:100,sum:100,ans:[2,100],ymax:50}
 };
 
 /* ---------- 存档 ---------- */
 const KEY='candy-math-island-v1';
-const defaults=()=>({stars:0,level:2,candyRounds:0,familyRounds:0,chalDone:0,made:[],seen:{},sound:true});
+const defaults=()=>({stars:0,level:2,candyRounds:0,familyRounds:0,chalDone:0,riverDone:0,eggDone:0,owned:[],made:[],seen:{},sound:true});
 let S=defaults();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(defaults(),JSON.parse(raw));}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
@@ -365,19 +417,19 @@ function modal(html){
 let unlockT;
 function addStars(n){
   if(!n||n<=0)return;
-  const before=Math.floor(S.stars/5);
+  const before=S.stars;
   S.stars+=n;save();updateBar();
   const r=$('#starPill').getBoundingClientRect();
   const f=document.createElement('div');f.className='floatStar';f.textContent='+'+n+' ⭐';
   f.style.left=(r.left+r.width/2-26)+'px';f.style.top=(r.bottom+4)+'px';
   document.body.appendChild(f);setTimeout(()=>f.remove(),1100);
   bump($('#starPill'),'bounce');sfx.star();
-  const after=Math.floor(S.stars/5);
-  if(after>before&&before<STICKERS.length){
-    const e=STICKERS[Math.min(after,STICKERS.length)-1];
-    const u=$('#unlock');u.innerHTML=`<span class="e">${e}</span>获得新贴纸！已放进贴纸本 📒`;
-    u.classList.add('show');clearTimeout(unlockT);unlockT=setTimeout(()=>u.classList.remove('show'),2800);
-    setTimeout(()=>confetti(50),200);
+  /* 星星刚好够换某只恐龙的时候提醒一下（不自动换，让孩子自己去挑） */
+  const hit=STK.find(s=>!owned(s.id)&&before<s.price&&S.stars>=s.price);
+  if(hit){
+    const u=$('#unlock');u.innerHTML=`${hit.svg()}星星够换「${hit.name}」啦！<br><small>点右上角 🦖 去换</small>`;
+    u.classList.add('show');clearTimeout(unlockT);unlockT=setTimeout(()=>u.classList.remove('show'),3200);
+    setTimeout(()=>confetti(40),200);
   }
 }
 const CN=['零','一','二','三','四','五','六','七','八','九'];
@@ -395,15 +447,22 @@ function show(id){
   if(id==='family'&&!F)newFamily();
   if(id==='chal'&&!X)newChallenge();
   if(id==='maker')renderMaker();
+  if(id==='river'&&!R)newRiver();
+  if(id==='eggs'&&!E)newEgg();
+  if(id==='shop')renderShop();
 }
 function renderHome(){
-  const have=Math.min(Math.floor(S.stars/5),STICKERS.length);
+  const nxt=STK.find(s=>!owned(s.id));
   const divMade=S.made.filter(m=>m.d).length;
-  let h=have>=STICKERS.length
-    ?`🏆 贴纸全部集齐啦！你一共有 <b>${S.stars}</b> 颗星`
-    :`再得 <b>${5-S.stars%5}</b> 颗 ⭐ 就能换下一张贴纸（已有 ${have} 张）<div class="bar"><i style="width:${(S.stars%5)/5*100}%"></i></div>`;
+  let h=!nxt
+    ?`🏆 恐龙贴纸全部集齐啦！你现在有 <b>${S.stars}</b> 颗 ⭐`
+    :`你有 <b>${S.stars}</b> 颗 ⭐，已经收集 <b>${S.owned.length}</b> / ${STK.length} 只恐龙<br><small>最便宜的下一只：「${nxt.name}」要 ${nxt.price} ⭐</small><div class="bar"><i style="width:${Math.min(1,S.stars/nxt.price)*100}%"></i></div>`;
+  h+=`<div class="row" style="margin-top:10px"><button class="btn green" id="goShop">🦖 去恐龙贴纸馆换贴纸</button></div>`;
   if(divMade)h+=`<div style="margin-top:8px">➗ 你已经用除法出了 <b>${divMade}</b> 道题，真勇敢！</div>`;
   $('#progress').innerHTML=h;
+  $('#goShop').addEventListener('click',()=>show('shop'));
+  $('#subRiver').textContent=S.riverDone?`已经过了 ${S.riverDone} 条河`:'';
+  $('#subEggs').textContent=S.eggDone?`已经孵出 ${S.eggDone} 个蛋`:'';
   $('#subCandy').textContent=S.candyRounds?`已经过了 ${S.candyRounds} 关`:'从这里开始 👉';
   $('#subFamily').textContent=S.familyRounds?`已经找齐 ${S.familyRounds} 家`:'';
   $('#subMaker').textContent=S.made.length?`已经出了 ${S.made.length} 道题`:'';
@@ -416,7 +475,7 @@ function diffButtons(){return [1,2,3].map(l=>`<button class="dbtn${S.level===l?'
 function bindDiff(root,after){
   $$('.dbtn',root).forEach(b=>b.addEventListener('click',()=>{
     const l=+b.dataset.l;if(l===S.level)return;
-    S.level=l;save();C=null;F=null;X=null;sfx.pop();toast('难度换成「'+LV[l].name+'」啦');after();
+    S.level=l;save();C=null;F=null;X=null;R=null;E=null;sfx.pop();toast('难度换成「'+LV[l].name+'」啦');after();
   }));
 }
 
@@ -691,32 +750,39 @@ const CH_SHAPES={
     {s:['+',['÷','n','n'],'n'],st:v=>`${v[0]} 颗糖平均分给 ${v[1]} 个小朋友，每人又多拿了 ${v[2]} 颗，现在每人有几颗？`},
     {s:['-',['÷','n','n'],'n'],st:v=>`${v[0]} 块饼干平均分给 ${v[1]} 个人，每人吃掉 ${v[2]} 块，每人还剩几块？`},
     {s:['-','n',['÷','n','n']],st:v=>`你有 ${v[0]} 元，${v[2]} 支铅笔一共 ${v[1]} 元，买 1 支以后还剩几元？`},
-    {s:['+','n',['×','n','n']],st:v=>`书架上有 ${v[0]} 本书，又放上 ${v[1]} 排，每排 ${v[2]} 本，现在一共几本？`},
     {s:['-',['×','n','n'],'n'],st:v=>`一盒有 ${v[0]} 块饼干，买了 ${v[1]} 盒，吃掉 ${v[2]} 块，还剩几块？`},
-    {s:['÷',['×','n','n'],'n'],st:v=>`每排 ${v[0]} 个座位，一共 ${v[1]} 排，平均分给 ${v[2]} 个班，每班几个座位？`}
-  ],
-  2:[
+    {s:['÷',['×','n','n'],'n'],st:v=>`每排 ${v[0]} 个座位，一共 ${v[1]} 排，平均分给 ${v[2]} 个班，每班几个座位？`},
     {s:['+',['÷','n','n'],['×','n','n']]},
     {s:['-',['×','n','n'],['÷','n','n']]},
     {s:['+',['×','n','n'],['÷','n','n']]},
     {s:['-',['÷','n','n'],['×','n','n']]},
-    {s:['+',['÷','n','n'],['÷','n','n']]},
+    {s:['+',['÷','n','n'],['÷','n','n']]}
+  ],
+  2:[
     {s:['÷',['+','n','n'],'n'],st:v=>`你有 ${v[0]} 张贴纸，妈妈又给了你 ${v[1]} 张，平均分给 ${v[2]} 个好朋友，每人几张？`},
     {s:['÷',['-','n','n'],'n'],st:v=>`参加活动的有 ${v[0]} 人，${v[1]} 人有事先走了，剩下的人平均分成 ${v[2]} 组，每组几人？`},
     {s:['×',['-','n','n'],'n'],st:v=>`一本书原价 ${v[0]} 元，现在便宜 ${v[1]} 元，买 ${v[2]} 本要多少元？`},
-    {s:['×',['÷','n','n'],'n'],st:v=>`${v[1]} 本练习本一共 ${v[0]} 元，买 ${v[2]} 本要多少元？`}
-  ],
-  3:[
     {s:['×',['÷',['-','n','n'],'n'],'n'],st:v=>`果园摘了 ${v[0]} 个苹果，坏了 ${v[1]} 个，剩下的平均装成 ${v[2]} 袋，拿走 ${v[3]} 袋，一共拿走几个苹果？`},
     {s:['÷',['+',['×','n','n'],'n'],'n'],st:v=>`礼堂每排 ${v[0]} 把椅子，一共 ${v[1]} 排，又搬来 ${v[2]} 把，平均放到 ${v[3]} 个教室，每个教室几把？`},
     {s:['÷',['-',['×','n','n'],'n'],'n'],st:v=>`每盒 ${v[0]} 支笔，买了 ${v[1]} 盒，用掉 ${v[2]} 支，剩下的平均分给 ${v[3]} 个人，每人几支？`},
-    {s:['÷',['+',['×','n','n'],['×','n','n']],'n']},
-    {s:['+',['-',['×','n','n'],['×','n','n']],'n']},
+    {s:['÷','n',['-','n','n']],st:v=>`有 ${v[0]} 个橘子，参加活动的有 ${v[1]} 人，其中 ${v[2]} 人不吃，平均分给其余的人，每人几个？`},
     {s:['-','n',['×',['÷','n','n'],'n']]},
     {s:['×',['+','n','n'],['-','n','n']]},
     {s:['+','n',['÷',['-','n','n'],'n']]},
-    {s:['÷','n',['-','n','n']],st:v=>`有 ${v[0]} 个橘子，参加活动的有 ${v[1]} 人，其中 ${v[2]} 人不吃，平均分给其余的人，每人几个？`},
     {s:['-',['×',['+','n','n'],'n'],'n']}
+  ],
+  3:[
+    {s:['÷',['+',['×','n','n'],['×','n','n']],'n']},
+    {s:['+',['-',['×','n','n'],['×','n','n']],'n']},
+    {s:['+',['×',['-','n','n'],'n'],['÷','n','n']]},
+    {s:['-',['×','n',['+','n','n']],['÷','n','n']]},
+    {s:['÷',['+',['×','n','n'],['×','n','n']],['-','n','n']]},
+    {s:['+',['÷',['-',['×','n','n'],'n'],'n'],'n']},
+    {s:['-',['×',['÷','n','n'],['+','n','n']],'n']},
+    {s:['×',['-',['÷','n','n'],'n'],['+','n','n']]},
+    {s:['+','n',['×',['-','n',['÷','n','n']],'n']]},
+    {s:['÷',['-','n',['×','n','n']],['-','n','n']]},
+    {s:['-',['×',['+','n','n'],'n'],['÷',['-','n','n'],'n']]}
   ]
 };
 /* 从答案倒着搭出一道题：保证每一步都整除、不出现负数 */
@@ -765,7 +831,7 @@ function chLeaves(node){return typeof node==='number'?[node]:[...chLeaves(node[1
 /* 有余数的除法：除数 3～9，商 2～9（表内） */
 function genRem(){const d=ri(3,9),q=ri(2,9),r=ri(1,d-1);return {type:'rem',D:d*q+r,d,q,r};}
 function genChallenge(L){
-  if(L>=2&&Math.random()<(L===2?.15:.1))return genRem();
+  if(Math.random()<(L===1?.08:L===2?.15:.1))return genRem();
   const C=LV[L];
   /* 先随机定题型，再给这个题型凑数字，这样长题和短题出现的机会一样 */
   for(const sh of shuffle(CH_SHAPES[L])){
@@ -963,7 +1029,7 @@ function chFinish(){
 }
 
 /* ==========================================================
-   第 4 站：我是出题官（加减乘除组合题）
+   第 6 站：我是出题官（加减乘除组合题）
    ========================================================== */
 const OPS=['+','-','×','÷'];
 const disp=o=>o==='-'?'−':o;
@@ -1240,10 +1306,252 @@ function inspire(){
   toast(`符号摆好啦：${['□'].concat(...p.map(o=>[disp(o),'□'])).join(' ')}<br>你来填数字！`,2800);
 }
 
-/* ---------- 贴纸本 ---------- */
-function openBook(){
-  const have=Math.min(Math.floor(S.stars/5),STICKERS.length);
-  modal(`<h3>📒 我的贴纸本</h3><p style="margin:0;color:var(--muted)">每 5 颗 ⭐ 换一张贴纸 · 已有 ${have}/${STICKERS.length}</p><div class="stickers">${STICKERS.map((e,i)=>i<have?`<div class="stk">${e}</div>`:`<div class="stk locked">❔<small>${(i+1)*5} ⭐</small></div>`).join('')}</div><div class="row"><button class="btn ghost" data-close>关闭</button></div>`);
+/* ==========================================================
+   第 4 站：恐龙过河（选答案，算对一题跳一块石头）
+   ========================================================== */
+let R=null;
+/* 不管先乘除、不管括号，从左往右一路算下去：孩子最常犯的错，拿来当干扰项 */
+function naiveVal(toks){
+  const t=toks.filter(x=>x!=='('&&x!==')');let v=t[0];
+  for(let i=1;i<t.length;i+=2){const o=t[i],b=t[i+1];
+    if(o==='+')v+=b;else if(o==='-')v-=b;else if(o==='×')v*=b;else{if(!b||v%b)return null;v/=b;}}
+  return v;
+}
+function rvMake(){
+  const p=genChallenge(S.level);
+  if(p.type==='rem'){
+    const ans=`${p.q} …… ${p.r}`,ds=[];
+    if(p.r+1<p.d)ds.push(`${p.q} …… ${p.r+1}`);
+    ds.push(`${p.q+1} …… ${p.r}`,`${p.q-1} …… ${p.r+p.d}`);
+    if(p.r>1)ds.push(`${p.q} …… ${p.r-1}`);
+    return {rem:1,text:`${p.D} ÷ ${p.d}`,ans,opts:shuffle([ans,...shuffle(ds).slice(0,3)]),p};
+  }
+  const a=p.answer,cand=[naiveVal(p.toks),a+1,a-1,a+2,a-2,a+10,a-10,a+3];
+  const ds=[];
+  for(const c of cand){if(Number.isInteger(c)&&c>0&&c!==a&&!ds.includes(c))ds.push(c);}
+  const first=ds[0]===naiveVal(p.toks)?[ds.shift()]:[];
+  return {text:p.toks.map(tokTxt).join(' '),toks:p.toks,ans:a,opts:shuffle([a,...first,...shuffle(ds).slice(0,3-first.length)]),p};
+}
+function newRiver(){R={n:0,total:10,first:0,pos:0,q:null,tries:0,lock:false};renderRiver();nextRiverQ();}
+function renderRiver(){
+  $('#riverBody').innerHTML=`<div class="diffwrap" style="margin-bottom:10px"><div class="diffbar" id="riverDiff">${diffButtons()}</div></div>
+    <div class="river" id="river"><div class="bank l">🌴</div><div class="bank r">🥚</div><div class="stones">${'<i class="stone"></i>'.repeat(R.total)}</div><div class="rdino" id="rDino">🦖</div></div>
+    <div class="qcard" id="rCard"><span class="level" id="rLv"></span><div class="qexpr" id="rExpr"></div><div class="choices" id="rCh" style="margin-top:14px"></div><div class="hintbox" id="rHint"></div></div>
+    <div id="rDone"></div>`;
+  bindDiff($('#riverDiff'),()=>{newRiver();});
+  placeDino(0);
+}
+function placeDino(i){
+  const rv=$('#river'),d=$('#rDino');if(!rv||!d)return;
+  let x;
+  if(i<=0)x=23;
+  else if(i>R.total)x=rv.clientWidth-23;
+  else{const s=$$('.stone',rv)[i-1];x=s.parentNode.offsetLeft+s.offsetLeft+s.offsetWidth/2;}
+  d.style.left=x+'px';
+}
+window.addEventListener('resize',()=>{if(R&&$('#river'))placeDino(R.pos);});
+function nextRiverQ(){
+  R.q=rvMake();R.tries=0;R.lock=false;
+  $('#rLv').textContent=`第 ${R.n+1} / ${R.total} 块石头`;
+  $('#rExpr').innerHTML=`${R.q.text} = <span style="color:var(--purple)">?</span>`;
+  $('#rHint').innerHTML=R.q.rem?'<small>有余数的除法：商 …… 余数</small>':'';
+  $('#rCh').innerHTML=R.q.opts.map((v,i)=>`<button class="choice" data-i="${i}">${v}</button>`).join('');
+  $$('#rCh .choice').forEach(b=>b.addEventListener('click',()=>rvPick(b,R.q.opts[+b.dataset.i])));
+}
+function rvPick(btn,v){
+  if(R.lock||btn.disabled)return;
+  const q=R.q;
+  if(v===q.ans){
+    R.lock=true;btn.classList.add('right');sfx.yay();
+    if(R.tries===0){R.first++;addStars(1);}
+    R.n++;R.pos=R.n;placeDino(R.n);bump($('#rDino'),'hop');
+    const st=$$('#river .stone')[R.n-1];if(st)st.classList.add('done');
+    $('#rHint').innerHTML=R.tries?'👍 跳过去啦！':'⚡ 一次就对！';
+    setTimeout(()=>{if(!R||!$('#rCh'))return;R.n>=R.total?rvFinish():nextRiverQ();},950);
+  }else{
+    R.tries++;btn.classList.add('wrong');btn.disabled=true;sfx.soft();bump(btn,'shake');
+    const rv=$('#river'),d=$('#rDino');
+    if(rv&&d){const s=document.createElement('div');s.className='splash';s.textContent='💦';s.style.left=d.style.left;rv.appendChild(s);setTimeout(()=>s.remove(),900);}
+    let h;
+    if(q.rem)h=`💡 想一想：${q.p.d} × 几，最接近 ${q.p.D} 又不超过它？余数要比 ${q.p.d} 小哦。`;
+    else{
+      const i=chValid(q.toks)[0];
+      h=v===naiveVal(q.toks)?'💡 不能从左往右一路算！先算括号里面，再算乘除，最后算加减。':'💡 再算一遍～';
+      if(i!==undefined)h+=`<br>第一步先算：<b>${tokTxt(q.toks[i-1])} ${disp(q.toks[i])} ${tokTxt(q.toks[i+1])}</b>`;
+    }
+    $('#rHint').innerHTML=h;
+  }
+}
+function rvFinish(){
+  S.riverDone=(S.riverDone||0)+1;save();
+  R.pos=R.total+1;placeDino(R.pos);bump($('#rDino'),'hop');
+  const bonus=R.first>=9?3:R.first>=6?1:0;
+  $('#rCard').style.display='none';
+  $('#rDone').innerHTML=`<div class="eqcard"><div class="reveal-msg">🦖 过河成功，找到恐龙蛋啦！<br>一次就答对 <b>${R.first}</b> / ${R.total} 题${bonus?`，额外奖励 <b>${bonus}</b> 颗 ⭐`:''}</div><div class="row"><button class="btn green big" id="rAgain">再过一条河 ➜</button><button class="btn ghost" id="rShop">🦖 去换贴纸</button></div></div>`;
+  $('#rAgain').addEventListener('click',()=>{newRiver();window.scrollTo(0,0);});
+  $('#rShop').addEventListener('click',()=>show('shop'));
+  if(bonus)addStars(bonus);
+  confetti();
+}
+
+/* ==========================================================
+   第 5 站：符号蛋（填 + − × ÷，让等式成立）
+   ========================================================== */
+let E=null;
+const EG_SHAPES={
+  2:[['?',['?','n','n'],'n'],['?','n',['?','n','n']]],
+  3:[['?',['?',['?','n','n'],'n'],'n'],['?',['?','n','n'],['?','n','n']],['?','n',['?',['?','n','n'],'n']],['?','n',['?','n',['?','n','n']]],['?',['?','n',['?','n','n']],'n']]
+};
+const fillOps=sh=>sh==='n'?'n':[pick(OPS),fillOps(sh[1]),fillOps(sh[2])];
+const flatOps=sh=>sh==='n'?[]:[...flatOps(sh[1]),sh[0],...flatOps(sh[2])];
+function genEgg(L){
+  const C=LV[L];
+  const nOps=L===1?2:L===2?(Math.random()<.6?3:2):3;
+  const wantParen=L===1?false:L===2?Math.random()<.3:Math.random()<.6;
+  for(let k=0;k<6000;k++){
+    const sh=fillOps(pick(EG_SHAPES[nOps]));
+    if(!flatOps(sh).some(isMD))continue;
+    const node=chBuild(sh,ri(C.ans[0],Math.min(C.ans[1],60)),C);if(node===null)continue;
+    let v;try{v=chEval(node,C);}catch(e){continue;}
+    const toks=toTokens(node);
+    if(toks.includes('(')!==wantParen)continue;
+    return {toks,target:v};
+  }
+  return {toks:[12,'÷',3,'+',5],target:9};
+}
+/* 按“先括号、再乘除、后加减”算一串，除不尽或减成负数就返回 null */
+function evalToks(t){
+  let i=0;
+  const prim=()=>{if(t[i]==='('){i++;const v=expr();i++;return v;}return t[i++];};
+  const term=()=>{let v=prim();while(t[i]==='×'||t[i]==='÷'){const o=t[i++],r=prim();if(v===null||r===null)return null;if(o==='×')v*=r;else{if(!r||v%r)return null;v/=r;}}return v;};
+  const expr=()=>{let v=term();while(t[i]==='+'||t[i]==='-'){const o=t[i++],r=term();if(v===null||r===null)return null;v=o==='+'?v+r:v-r;if(v<0)return null;}return v;};
+  return expr();
+}
+const isOpTok=t=>OPS.includes(t);
+function newEgg(){
+  const p=genEgg(S.level);
+  E={toks:p.toks,target:p.target,user:p.toks.map(t=>isOpTok(t)?null:t),hinted:[],tries:0,hint:0,done:false};
+  E.active=E.user.indexOf(null);
+  renderEgg();window.scrollTo(0,0);
+}
+function renderEgg(){
+  $('#eggBody').innerHTML=`<div class="diffwrap" style="margin-bottom:10px"><div class="diffbar" id="eggDiff">${diffButtons()}</div></div>
+    <span class="level">第 ${(S.eggDone||0)+1} 个蛋</span>
+    <div class="prompt">点一个蛋 🥚，再点下面的符号，让等式成立！<br><small>记得：先算括号，再算乘除，最后算加减</small></div>
+    <div class="eggline" id="eggLine"></div>
+    <div class="ops" id="eggOps">${OPS.map(o=>`<button class="opkey" data-o="${o}">${disp(o)}</button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" id="eggClear">🧽 清空</button><button class="btn ghost" id="eggHint">💡 提示</button><button class="btn green" id="eggCheck">✅ 检查</button></div>
+    <div class="hintbox" id="eggMsg"></div><div id="eggDone"></div>`;
+  bindDiff($('#eggDiff'),newEgg);
+  $$('#eggOps .opkey').forEach(b=>b.addEventListener('click',()=>eggSet(b.dataset.o)));
+  $('#eggClear').addEventListener('click',()=>{if(E.done)return;E.user=E.user.map((u,i)=>isOpTok(E.toks[i])&&!E.hinted.includes(i)?null:u);E.active=E.user.indexOf(null);sfx.pop();paintEgg();});
+  $('#eggHint').addEventListener('click',eggHint);
+  $('#eggCheck').addEventListener('click',eggCheck);
+  paintEgg();
+}
+function paintEgg(){
+  let h='';
+  E.toks.forEach((t,i)=>{
+    if(isOpTok(t)){const u=E.user[i];h+=`<button class="eggslot${E.active===i&&!E.done?' active':''}${u?' set':''}${E.hinted.includes(i)?' hinted':''}" data-i="${i}">${u?disp(u):''}</button>`;}
+    else if(t==='('||t===')')h+=`<span class="tp">${t}</span>`;
+    else h+=`<span>${t}</span>`;
+  });
+  h+=`<span style="white-space:nowrap"><span class="eqs">=</span> <span class="tgt">${E.target}</span></span>`;
+  $('#eggLine').innerHTML=h;
+  $$('#eggLine .eggslot').forEach(b=>b.addEventListener('click',()=>{if(E.done||E.hinted.includes(+b.dataset.i))return;E.active=+b.dataset.i;sfx.pop();paintEgg();}));
+}
+function eggSet(o){
+  if(E.done||E.active<0)return;
+  E.user[E.active]=o;sfx.pop();
+  const nx=E.user.findIndex((u,i)=>u===null&&i>E.active);
+  E.active=nx>=0?nx:E.user.indexOf(null);
+  if(E.active<0)E.active=E.toks.findIndex((t,i)=>isOpTok(t)&&!E.hinted.includes(i));
+  $('#eggMsg').innerHTML='';paintEgg();
+}
+function eggHint(){
+  if(E.done)return;
+  const i=E.toks.findIndex((t,k)=>isOpTok(t)&&E.user[k]!==t&&!E.hinted.includes(k));
+  if(i<0)return;
+  E.user[i]=E.toks[i];E.hinted.push(i);E.hint++;
+  E.active=E.user.findIndex((u,k)=>u===null);
+  if(E.active<0)E.active=E.toks.findIndex((t,k)=>isOpTok(t)&&!E.hinted.includes(k));
+  $('#eggMsg').innerHTML='💡 帮你孵好了一个蛋（绿色的那个）';sfx.pop();paintEgg();
+}
+function eggCheck(){
+  if(E.done)return;
+  if(E.user.includes(null)){toast('还有空着的蛋没填哦 🥚');return;}
+  const v=evalToks(E.user);
+  if(v===E.target){
+    E.done=true;S.eggDone=(S.eggDone||0)+1;save();
+    const gain=E.tries===0&&E.hint===0?S.level+1:1;
+    paintEgg();$$('#eggLine .eggslot').forEach((b,k)=>setTimeout(()=>{b.textContent='🐣';b.classList.add('pop');},k*180));
+    const expr=E.user.map(tokTxt).join(' ');
+    $('#eggDone').innerHTML=`<div class="eqcard"><div class="reveal-msg">🐣 蛋全孵出来啦！${E.tries===0&&E.hint===0?'<b>一次就对！</b>':''}<br><b>${expr} = ${E.target}</b></div><div class="row"><button class="btn green big" id="eggNext">下一个蛋 ➜</button></div></div>`;
+    $('#eggNext').addEventListener('click',newEgg);
+    $('#eggMsg').innerHTML='';sfx.yay();addStars(gain);confetti();
+    setTimeout(()=>{const c=$('#eggDone .eqcard');if(c)c.scrollIntoView({behavior:'smooth',block:'center'});},150);
+  }else{
+    E.tries++;sfx.soft();bump($('#eggLine'),'shake');
+    $('#eggMsg').innerHTML=v===null
+      ?'这样算不下去（除不尽，或者减成负数了），换个符号试试～'
+      :`你填的算出来是 <b>${v}</b>，要等于 <b>${E.target}</b>，${v>E.target?'大了':'小了'}一点，再试试！${E.tries>=2?'<br><small>卡住了就点 💡 提示</small>':''}`;
+  }
+}
+
+/* ==========================================================
+   🦖 恐龙贴纸馆：用星星换恐龙贴纸
+   ========================================================== */
+const owned=id=>S.owned.includes(id);
+const dEye=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#fff"/><circle cx="${x+.8}" cy="${y}" r="1.8" fill="#222"/>`;
+const dL=(d,c,w)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const dSH='<ellipse cx="58" cy="86" rx="40" ry="3.5" fill="rgba(0,0,0,.12)"/>';
+const dSvg=inner=>`<svg class="dino" viewBox="0 0 120 90" aria-hidden="true">${inner}</svg>`;
+const dTrex=(c,d,b,extra)=>dSH+dL('M44 52 Q24 54 6 70',c,13)+dL('M50 62 L47 82 L56 82',d,9)
+  +`<ellipse cx="54" cy="50" rx="22" ry="16" fill="${c}" transform="rotate(-25 54 50)"/><ellipse cx="59" cy="55" rx="11" ry="7" fill="${b}" transform="rotate(-25 59 55)"/>`
+  +dL('M62 60 L64 80 L73 80',c,10)+dL('M64 38 L74 26',c,16)
+  +`<rect x="66" y="10" width="38" height="22" rx="10" fill="${c}"/>`
+  +dL('M74 44 L82 49',d,4)+dL('M80 26 H102',d,2)
+  +`<path d="M84 26 l2 3.5 l2 -3.5 Z M90 26 l2 3.5 l2 -3.5 Z M96 26 l2 3.5 l2 -3.5 Z" fill="#fff"/>`
+  +dL('M42 38 l4 -5 M50 34 l4 -5',d,3)+dEye(82,17)+`<circle cx="100" cy="15" r="1.4" fill="${d}"/>`+(extra||'');
+const STK=[
+ {id:'egg',name:'恐龙蛋',price:3,fact:'恐龙是从蛋里孵出来的。最大的恐龙蛋差不多有一个足球那么大！',
+  svg:()=>dSvg(dL('M22 78 Q60 92 98 78','#a1887f',8)+`<ellipse cx="60" cy="46" rx="24" ry="31" fill="#fff3d6" stroke="#e0c58f" stroke-width="2"/><circle cx="50" cy="32" r="5" fill="#8bc34a"/><circle cx="69" cy="52" r="6" fill="#8bc34a"/><circle cx="53" cy="63" r="4" fill="#8bc34a"/><circle cx="70" cy="29" r="3" fill="#8bc34a"/>`+dL('M38 44 L44 38 L50 45 L56 38 L62 45 L68 39 L74 45 L82 40','#b08850',2.5)+dL('M26 72 Q60 88 94 72','#8d6e63',5))},
+ {id:'raptor',name:'迅猛龙',price:6,fact:'迅猛龙只有大火鸡那么大，跑得飞快，身上很可能长着羽毛。',
+  svg:()=>{const c='#ffb347',d='#e07b00';return dSvg(dSH+dL('M44 46 Q24 40 4 36',c,6)+dL('M50 52 L46 66 L52 80 L58 80',d,4)+`<ellipse cx="56" cy="46" rx="19" ry="12" fill="${c}" transform="rotate(-15 56 46)"/>`+dL('M60 52 L58 66 L64 80 L71 80',c,5)+dL('M68 40 L76 28',c,7)+`<ellipse cx="86" cy="26" rx="12" ry="6" fill="${c}"/>`+dL('M66 46 L74 52 L77 50',d,3)+dL('M47 41 l3 -6 M53 39 l3 -6 M59 38 l3 -6',d,2)+dL('M90 29 H97',d,1.5)+dEye(87,24));}},
+ {id:'steg',name:'剑龙',price:8,fact:'剑龙背上有两排骨板，尾巴上有 4 根尖刺，脑子却只有核桃那么大。',
+  svg:()=>{const c='#8d6bff',d='#6549d1',p='#ff9f9f';return dSvg(dSH+`<path d="M24 48 L30 31 L37 45 Z M35 41 L44 21 L52 39 Z M50 38 L58 19 L66 38 Z M64 40 L72 25 L79 44 Z" fill="${p}" stroke="#e06666" stroke-width="2" stroke-linejoin="round"/>`+dL('M28 56 Q14 54 6 46',c,9)+dL('M9 46 l-5 -8 M13 49 l-1 -10',p,3)+dL('M34 60 V80 M60 62 V80',d,9)+`<ellipse cx="50" cy="53" rx="28" ry="15" fill="${c}"/>`+dL('M42 62 V82 M68 62 V82',c,10)+dL('M74 55 L87 61',c,9)+`<ellipse cx="92" cy="63" rx="9" ry="6" fill="${c}"/>`+dEye(93,61));}},
+ {id:'tri',name:'三角龙',price:10,fact:'三角龙头上有 3 只角，脖子后面还有一面大“盾牌”保护自己。',
+  svg:()=>{const c='#ff9f43',d='#d9771c',h='#fff3d6';return dSvg(dSH+dL('M30 52 Q16 54 6 64',c,10)+dL('M34 58 V80 M62 60 V80',d,10)+`<ellipse cx="52" cy="50" rx="28" ry="17" fill="${c}"/>`+dL('M42 60 V82 M70 60 V82',c,11)+`<circle cx="79" cy="38" r="17" fill="#ffd28a" stroke="${d}" stroke-width="3"/><ellipse cx="90" cy="51" rx="15" ry="11" fill="${c}"/><path d="M102 50 L111 56 L100 59 Z" fill="${d}"/><path d="M84 42 L95 16 L91 44 Z M90 42 L106 20 L97 46 Z M101 47 L107 38 L104 49 Z" fill="${h}" stroke="#d6c39a" stroke-width="1.5" stroke-linejoin="round"/>`+dEye(92,48));}},
+ {id:'anky',name:'甲龙',price:12,fact:'甲龙全身披着厚厚的“铠甲”，尾巴末端是一个大骨锤。',
+  svg:()=>{const c='#a1887f',d='#6d4c41';return dSvg(dSH+dL('M24 60 Q14 58 10 52',c,7)+`<circle cx="8" cy="50" r="7" fill="${d}"/>`+dL('M36 64 V80 M64 64 V80',d,9)+`<path d="M26 52 l4 -9 l4 9 Z M38 47 l4 -10 l4 10 Z M51 45 l4 -10 l4 10 Z M64 47 l4 -10 l4 10 Z M76 52 l4 -8 l4 8 Z" fill="${d}"/><ellipse cx="52" cy="58" rx="32" ry="15" fill="${c}"/><circle cx="38" cy="54" r="3" fill="#d7ccc8"/><circle cx="50" cy="51" r="3" fill="#d7ccc8"/><circle cx="62" cy="53" r="3" fill="#d7ccc8"/><circle cx="44" cy="61" r="3" fill="#d7ccc8"/><circle cx="57" cy="61" r="3" fill="#d7ccc8"/><circle cx="70" cy="59" r="3" fill="#d7ccc8"/>`+dL('M44 66 V82 M72 66 V82',c,10)+`<ellipse cx="90" cy="62" rx="11" ry="8" fill="${c}"/>`+dEye(93,59));}},
+ {id:'ptero',name:'翼龙',price:14,fact:'翼龙会在天上飞，可它不是恐龙，是恐龙的“表亲”。',
+  svg:()=>{const c='#ff6f9c',d='#d44e7a',w='#ffb3cb';return dSvg(`<path d="M56 44 L6 22 Q18 40 30 52 Q42 50 56 53 Z" fill="${w}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><path d="M64 44 L114 22 Q102 40 90 52 Q78 50 64 53 Z" fill="${w}" stroke="${d}" stroke-width="2" stroke-linejoin="round"/><ellipse cx="60" cy="48" rx="9" ry="12" fill="${c}"/><path d="M62 28 L44 17 L64 24 Z" fill="${d}"/><circle cx="66" cy="32" r="8" fill="${c}"/><path d="M72 30 L97 36 L72 37 Z" fill="#ffd23f"/>`+dL('M57 59 l-2 7 M63 59 l2 7',d,3)+dEye(67,30));}},
+ {id:'para',name:'副栉龙',price:16,fact:'副栉龙头顶有一根长长的空心管子，能吹出“呜——”的叫声。',
+  svg:()=>{const c='#e57373',d='#c62828';return dSvg(dSH+dL('M32 56 Q16 58 6 68',c,10)+dL('M42 62 L40 82 L48 82',d,8)+`<ellipse cx="50" cy="54" rx="22" ry="14" fill="${c}" transform="rotate(-15 50 54)"/>`+dL('M54 62 L56 82 L64 82',c,9)+dL('M64 46 L76 32',c,10)+dL('M78 24 Q66 10 48 8','#ffca28',7)+`<ellipse cx="82" cy="29" rx="11" ry="8" fill="${c}"/><ellipse cx="94" cy="33" rx="7" ry="4" fill="#ffe0b2"/>`+dL('M64 56 L68 64',d,3)+dEye(82,26));}},
+ {id:'brach',name:'腕龙',price:18,fact:'腕龙脖子特别长，抬起头能吃到四五层楼高的树叶。',
+  svg:()=>{const c='#4a9dff',d='#2a78d4';return dSvg(dSH+dL('M26 58 Q12 62 4 74',c,9)+dL('M34 64 V84 M62 62 V84',d,9)+`<ellipse cx="48" cy="58" rx="26" ry="14" fill="${c}"/><circle cx="40" cy="54" r="3" fill="#9ccaff"/><circle cx="52" cy="52" r="4" fill="#9ccaff"/><circle cx="46" cy="62" r="2.5" fill="#9ccaff"/>`+dL('M40 66 V84 M68 64 V84',c,10)+dL('M64 52 Q80 34 84 14',c,11)+`<ellipse cx="90" cy="12" rx="11" ry="7" fill="${c}"/>`+dEye(93,10));}},
+ {id:'plesio',name:'蛇颈龙',price:20,fact:'蛇颈龙生活在大海里，用四只大鳍划水。它也不是恐龙哦。',
+  svg:()=>{const c='#5c6bc0',d='#3949ab';return dSvg(`<ellipse cx="38" cy="72" rx="12" ry="4" fill="${d}" transform="rotate(25 38 72)"/><ellipse cx="64" cy="72" rx="12" ry="4" fill="${d}" transform="rotate(25 64 72)"/>`+dL('M28 64 L10 68',c,7)+`<ellipse cx="50" cy="64" rx="26" ry="11" fill="${c}"/>`+dL('M70 60 Q88 44 84 22',c,9)+`<ellipse cx="90" cy="19" rx="10" ry="6" fill="${c}"/>`+dEye(92,17)+`<path d="M0 74 Q8 68 16 74 T32 74 T48 74 T64 74 T80 74 T96 74 T112 74 T128 74 V90 H0 Z" fill="#7cc8ff" opacity=".85"/>`);}},
+ {id:'spino',name:'棘龙',price:24,fact:'棘龙背上有一面大“帆”，喜欢在河边抓鱼吃，身子比霸王龙还长。',
+  svg:()=>{const c='#26a69a',d='#00796b';return dSvg(dSH+dL('M30 56 Q14 60 4 72',c,11)+`<path d="M28 50 Q36 6 56 12 Q72 18 70 44 Z" fill="#ff8a65" stroke="#e64a19" stroke-width="2"/>`+dL('M38 44 L40 18 M48 42 L50 12 M58 42 L60 17',d,2)+dL('M44 62 L42 82 L50 82',d,8)+`<ellipse cx="50" cy="52" rx="24" ry="13" fill="${c}" transform="rotate(-10 50 52)"/>`+dL('M58 60 L60 80 L68 80',c,9)+dL('M68 46 L78 38',c,11)+`<ellipse cx="92" cy="36" rx="17" ry="6" fill="${c}"/>`+dL('M66 54 L72 58',d,3)+dEye(86,33));}},
+ {id:'trex',name:'霸王龙',price:28,fact:'霸王龙的牙齿有香蕉那么长，是最有名的大恐龙。',
+  svg:()=>dSvg(dTrex('#4caf50','#2e7d32','#c5e1a5'))},
+ {id:'king',name:'恐龙大王',price:40,fact:'戴金冠的恐龙大王！集到它，你就是恐龙贴纸大王啦！',
+  svg:()=>dSvg(dTrex('#ffca28','#f57f17','#fff59d',`<path d="M73 11 L75 1 L81 6 L86 0 L91 6 L97 1 L99 11 Z" fill="#ff7043" stroke="#bf360c" stroke-width="1.5" stroke-linejoin="round"/><circle cx="86" cy="7" r="1.8" fill="#fff"/><path d="M14 18 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z M108 52 l1.5 4 l4 1.5 l-4 1.5 l-1.5 4 l-1.5 -4 l-4 -1.5 l4 -1.5 Z" fill="#ffd23f"/>`))}
+];
+function renderShop(){
+  $('#shopBody').innerHTML=`<div class="shophead">你有 <b>⭐ ${S.stars}</b> 颗星 · 已收集 <b>${S.owned.length}</b> / ${STK.length} 只<br><small>做题得星星，星星换恐龙贴纸。点已经换到的贴纸，看它的小知识。</small></div>
+    <div class="shopgrid">${STK.map(s=>{const o=owned(s.id),can=S.stars>=s.price;
+      return `<div class="dcard${o?' own':''}" data-id="${s.id}"><div class="pic${o?'':' sil'}">${s.svg()}</div><div class="nm">${s.name}</div>${o?'<div class="pr">✅ 已收藏</div>':can?`<button class="btn green" data-buy="${s.id}">⭐ ${s.price} 换</button>`:`<div class="pr">⭐ ${s.price}　还差 ${s.price-S.stars} 颗</div>`}</div>`;}).join('')}</div>`;
+  $$('#shopBody [data-buy]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();buy(b.dataset.buy);}));
+  $$('#shopBody .dcard.own').forEach(c=>c.addEventListener('click',()=>{const s=STK.find(x=>x.id===c.dataset.id);sfx.pop();modal(`<div class="hatch">${s.svg()}</div><h3>${s.name}</h3><p style="margin:4px 0 0">${s.fact}</p><div class="row"><button class="btn ghost" data-close>关闭</button></div>`);}));
+}
+function buy(id){
+  const s=STK.find(x=>x.id===id);if(!s||owned(id)||S.stars<s.price)return;
+  S.stars-=s.price;S.owned.push(id);save();updateBar();sfx.pop();
+  const o=modal(`<div class="hatch"><div class="egg">🥚</div></div><h3 class="hname">蛋在动……</h3><p class="hfact" style="min-height:52px;margin:4px 0 0"></p><div class="row"><button class="btn green" data-close>收进贴纸本</button></div>`);
+  setTimeout(()=>{const h=$('.hatch',o);if(!h)return;h.innerHTML=s.svg();$('.hname',o).textContent=`🎉 换到了「${s.name}」！`;$('.hfact',o).textContent=s.fact;sfx.yay();confetti(60);},1200);
+  renderShop();
 }
 
 /* ---------- 键盘（方便大人在电脑上用） ---------- */
@@ -1274,8 +1582,8 @@ document.addEventListener('keydown',e=>{
 /* ---------- 启动 ---------- */
 $('#backBtn').addEventListener('click',()=>show('home'));
 $$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
-$('#bookBtn').addEventListener('click',openBook);
-$('#starPill').addEventListener('click',openBook);
+$('#bookBtn').addEventListener('click',()=>show('shop'));
+$('#starPill').addEventListener('click',()=>show('shop'));
 $('#soundBtn').addEventListener('click',()=>{S.sound=!S.sound;save();updateBar();if(S.sound)sfx.pop();});
 $('#addStep').addEventListener('click',()=>{if(M.terms.length>=maxTerms())return;M.terms.push(null);M.ops.push(null);M.active={k:'o',i:M.ops.length-1};M.fresh=true;edited();renderBuilder();});
 $('#rmStep').addEventListener('click',()=>{M.terms.pop();M.ops.pop();M.active=nextEmpty();M.fresh=true;edited();renderBuilder();});
